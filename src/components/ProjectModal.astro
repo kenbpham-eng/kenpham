@@ -746,6 +746,7 @@
   const SWIPE_TRIGGER_PX = 80;                // horizontal distance that browses or closes
   const SWIPE_DRAG_RESISTANCE = 0.3;
   const SWIPE_MAX_DRAG_PX = 100;
+  const PREFETCH_FALLBACK_DELAY_MS = 2000; // browsers without requestIdleCallback (Safari)
 
   // ---------------------------------------------------------------------------------------------
   // Pure helpers (no DOM)
@@ -876,6 +877,9 @@
         return null;
       }
     }
+
+    // Fetch the project data once the page is idle, so even the first project opens without waiting on it
+    (window.requestIdleCallback || ((callback) => setTimeout(callback, PREFETCH_FALLBACK_DELAY_MS)))(() => loadProjects());
 
     // ---- Sections of the window, one renderer each ----
 

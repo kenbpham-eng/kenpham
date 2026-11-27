@@ -1,4 +1,7 @@
 ---
+// Site styles, bundled by Astro (content-hashed, so browsers can cache them permanently)
+import '../styles/main.css';
+import '../styles/home.css';
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteSidebar from "../components/SiteSidebar.astro";
 import ProjectModal from "../components/ProjectModal.astro";
@@ -31,7 +34,6 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
 <!doctype html>
 <html lang="en">
   <head>
-      <link rel="stylesheet" href="/styles/main.css" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
@@ -62,7 +64,6 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
     
     <!-- Self-hosted font (see main.css): preload the main file so text renders in Instrument Sans sooner -->
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles/home.css" />
     
     <script type="application/ld+json">
     {

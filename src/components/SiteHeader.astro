@@ -16,6 +16,12 @@ const pages = [
     <span></span>
     <span></span>
   </button>
+  <!-- Once the header's ☰ scrolls away, this floating twin of the ↑ button keeps the menu in reach -->
+  <button class="menu-float" aria-label="Open menu" aria-expanded="false" inert>
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
   <div class="projects-overlay"></div>
   <nav class="projects-nav" aria-label="Menu">
     <button class="projects-close" aria-label="Close menu">
@@ -72,8 +78,7 @@ const pages = [
     text-align: left;
     margin-bottom: 20px;
     padding: 20px 0;
-    position: sticky;
-    top: 0;
+    position: relative; /* scrolls away with the page, so it never covers the tiles */
     z-index: 99;
     background: var(--paper);
     transition: opacity 0.3s ease;
@@ -290,6 +295,36 @@ const pages = [
     pointer-events: none;
   }
 
+  /* Floating ☰: same look as the ↑ button (main.css #backToTop), mirrored to the top-right corner */
+  .menu-float {
+    position: fixed;
+    top: calc(32px + env(safe-area-inset-top, 0px));
+    right: 32px;
+    z-index: 99; /* under the drawer's dimmed overlay */
+    width: 48px;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    background: #000000cc;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 2px 12px #0007;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .menu-float.is-visible { opacity: 1; pointer-events: auto; }
+  .menu-float span { display: block; width: 20px; height: 2px; background: #fff; }
+  .menu-float:hover { background: #1a1a1aee; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65); }
+  .menu-float:active { transform: translateY(0); background: #000000cc; }
+  .menu-float:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .menu-float { transition: opacity 0.2s; } .menu-float:hover { transform: none; } }
+
   /* Page links at the top of the ☰ panel */
   .drawer-pages {
     display: flex;
@@ -321,15 +356,27 @@ const pages = [
     if (!menuToggle || !drawer) return;
 
     // ---- The ☰ drawer ----
+    const floatingToggle = root.querySelector('.menu-float');
     const isOpen = () => drawer.classList.contains('active');
     function setDrawer(open) {
       drawer.classList.toggle('active', open);
       overlay?.classList.toggle('active', open);
       menuToggle.setAttribute('aria-expanded', String(open));
+      floatingToggle?.setAttribute('aria-expanded', String(open));
     }
     const closeDrawer = () => setDrawer(false);
 
     menuToggle.addEventListener('click', () => setDrawer(!isOpen()));
+
+    // The floating ☰ appears only while the header's own ☰ is scrolled out of view
+    if (floatingToggle) {
+      floatingToggle.addEventListener('click', () => setDrawer(!isOpen()));
+      new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting;
+        floatingToggle.classList.toggle('is-visible', show);
+        floatingToggle.inert = !show; // not focusable while hidden
+      }).observe(menuToggle);
+    }
     root.querySelector('.projects-close')?.addEventListener('click', closeDrawer);
     overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeDrawer(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) closeDrawer(); });
