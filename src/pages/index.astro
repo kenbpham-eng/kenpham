@@ -3,6 +3,28 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteSidebar from "../components/SiteSidebar.astro";
 import ProjectModal from "../components/ProjectModal.astro";
 const title = "Ken Pham | Director";
+
+// Grid tiles below the lead block, in order. Rendered three to a row; to add a project, add a line here
+// (stills: /media/<id>_static.webp, hover clip: /media/<id>_hover.mp4)
+const gridTiles = [
+  {"id": "michelinguide-gailsimmons", "title": "Michelin Guide x Gail Simmons", "category": "Commercial", "label": "View Michelin Guide x Gail Simmons project", "webp": "/media/michelinguide-gailsimmons_static.webp", "img": "/media/michelinguide-gailsimmons_static.webp", "alt": "Michelin Guide x Gail Simmons", "video": "/media/michelinguide-gailsimmons_hover.mp4"},
+  {"id": "pckw", "title": "PCKW Opening", "category": "Commercial", "label": "View PCKW Opening project", "webp": "/media/pckw_static.webp", "img": "/media/pckw_static.jpg", "alt": "PCKW Opening", "video": "/media/pckw_hover.mp4"},
+  {"id": "thehallpass", "title": "The Hall Pass", "category": "Short Film", "label": "View The Hall Pass short film project", "webp": "/media/hallpass_static.webp", "img": "/media/hallpass_static.jpg", "alt": "The Hall Pass", "video": "/media/hallpass_hover.mp4"},
+  {"id": "bmwm4gt4", "title": "BMW M4 GT4", "category": "Commercial", "label": "View BMW M4 GT4 project", "webp": "/media/bmwm4gt4_static.webp", "img": "/media/bmwm4gt4_static.jpg", "alt": "BMW M4 GT4", "video": "/media/bmwm4gt4_hover.mp4"},
+  {"id": "couchetard", "title": "Couche-Tard", "category": "Commercial", "label": "View Couche-Tard project", "webp": "/media/couchetard_static.webp", "img": "/media/couchetard_static.jpg", "alt": "Couche-Tard", "video": "/media/couchetard_hover.mp4"},
+  {"id": "porschexpuma", "title": "Porsche x PUMA", "category": "Commercial", "label": "View Porsche x PUMA project", "webp": "/media/porschexpuma_static.webp", "img": "/media/porschexpuma_static.webp", "alt": "Porsche x PUMA", "video": "/media/porschexpuma_hover.mp4"},
+  {"id": "offonanisland", "title": "Off On An Island", "category": "Music Video", "label": "View Off On An Island project", "webp": "/media/offonanisland_static.webp", "img": "/media/offonanisland_static.jpg", "alt": "Off On An Island", "video": "/media/offonanisland_hover.mp4"},
+  {"id": "cayenne2024", "title": "Porsche Cayenne Campaign", "category": "Commercial", "label": "View Porsche Cayenne Campaign project", "webp": "/media/cayenne2024_static.webp", "img": "/media/cayenne2024_static.jpg", "alt": "Porsche Cayenne 2024", "video": "/media/cayenne2024_hover.mp4"},
+  {"id": "pecdakar", "title": "PEC Porsche 911 Dakar", "category": "Commercial", "label": "View PEC Porsche 911 Dakar project", "webp": "/media/pecdakar_static.webp", "img": "/media/pecdakar_static.jpg", "alt": "PEC Porsche 911 Dakar", "video": "/media/pecdakar_hover.mp4"},
+  {"id": "myporscheapp", "title": "My Porsche App", "category": "Commercial", "label": "View My Porsche App project", "webp": "/media/myporscheapp_static.webp", "img": "/media/myporscheapp_static.jpg", "alt": "My Porsche App", "video": "/media/myporscheapp_hover.mp4"},
+  {"id": "pcv", "title": "Porsche Taycan EV Roadtrip", "category": "Commercial", "label": "View Porsche Taycan EV Roadtrip project", "webp": "/media/pcv_static.webp", "img": "/media/pcv_static.jpg", "alt": "Porsche Taycan EV Roadtrip", "video": "/media/pcv_hover.mp4"},
+  {"id": "toyotarav42026", "title": "Toyota RAV4 2026 Launch", "category": "Commercial", "label": "View Toyota RAV4 2026 Launch project", "webp": "/media/toyotarav42026_static.webp", "img": "/media/toyotarav42026_static.webp", "alt": "Toyota RAV4 2026 Launch", "video": "/media/toyotarav42026_hover.mp4"},
+  {"id": "canadiantire", "title": "Canadian Tire Motomaster Winter Edge II", "category": "Commercial", "label": "View Canadian Tire Motomaster Winter Edge II project", "webp": "/media/canadiantire-wintertire_static.webp", "img": "/media/canadiantire-wintertire_static.jpg", "alt": "Canadian Tire Motomaster Winter Edge II", "video": "/media/canadiantire-wintertire_hover.mp4"},
+  {"id": "vinfast", "title": "VinFast Boundless Together", "category": "Commercial", "label": "View VinFast Boundless Together project", "webp": "/media/vinfast_static.webp", "img": "/media/vinfast_static.jpg", "alt": "VinFast Boundless Together", "video": "/media/vinfast_hover.mp4"},
+  {"id": "volkswagen-walkaround", "title": "Get To Know Your Volkswagen Series", "category": "Commercial", "label": "View Get To Know Your Volkswagen Series project", "webp": "/media/volkswagen-walkaround_static.webp", "img": "/media/volkswagen-walkaround_static.webp", "alt": "Get To Know Your Volkswagen Series", "video": "/media/volkswagen-walkaround_hover.mp4"}
+];
+const tileRows = [];
+for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i + 3));
 ---
 <!doctype html>
 <html lang="en">
@@ -112,7 +134,7 @@ const title = "Ken Pham | Director";
             <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
           </button>
 
-          <button class="tile" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
+          <button class="tile" data-ratio="3/2" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
             <div class="hover-media">
               <picture>
                 <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
@@ -139,201 +161,25 @@ const title = "Ken Pham | Director";
           </button>
         </div>
 
-        <button class="tile" data-project-id="michelinguide-gailsimmons" onclick="openProjectModal('michelinguide-gailsimmons')" aria-label="View Michelin Guide x Gail Simmons project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/michelinguide-gailsimmons_static.webp" type="image/webp" />
-              <img class="static" src="/media/michelinguide-gailsimmons_static.webp" alt="Michelin Guide x Gail Simmons" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/michelinguide-gailsimmons_static.webp">
-              <source src="/media/michelinguide-gailsimmons_hover.mp4" type="video/mp4">
-            </video>
+        <!-- Rows of three: on desktop each row is its own strip, so a hovered tile can grow and push its neighbours -->
+        {tileRows.map((row) => (
+          <div class="tile-row">
+            {row.map((t) => (
+              <button class="tile" data-project-id={t.id} onclick={`openProjectModal('${t.id}')`} aria-label={t.label}>
+                <div class="hover-media">
+                  <picture>
+                    <source srcset={t.webp} type="image/webp" />
+                    <img class="static" src={t.img} alt={t.alt} width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')" />
+                  </picture>
+                  <video class="gif" muted playsinline preload="none" poster={t.poster || t.webp}>
+                    <source src={t.video} type="video/mp4" />
+                  </video>
+                </div>
+                <div class="caption"><h3>{t.title}{' '}<span>{t.category}</span></h3></div>
+              </button>
+            ))}
           </div>
-          <div class="caption"><h3>Michelin Guide x Gail Simmons <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="pckw" onclick="openProjectModal('pckw')" aria-label="View PCKW Opening project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/pckw_static.webp" type="image/webp" />
-              <img class="static" src="/media/pckw_static.jpg" alt="PCKW Opening" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pckw_static.webp">
-              <source src="/media/pckw_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>PCKW Opening <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="thehallpass" onclick="openProjectModal('thehallpass')" aria-label="View The Hall Pass short film project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/hallpass_static.webp" type="image/webp" />
-              <img class="static" src="/media/hallpass_static.jpg" alt="The Hall Pass" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/hallpass_static.webp">
-              <source src="/media/hallpass_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>The Hall Pass <span>Short Film</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="bmwm4gt4" onclick="openProjectModal('bmwm4gt4')" aria-label="View BMW M4 GT4 project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/bmwm4gt4_static.webp" type="image/webp" />
-              <img class="static" src="/media/bmwm4gt4_static.jpg" alt="BMW M4 GT4" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/bmwm4gt4_static.webp">
-              <source src="/media/bmwm4gt4_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>BMW M4 GT4 <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="couchetard" onclick="openProjectModal('couchetard')" aria-label="View Couche-Tard project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/couchetard_static.webp" type="image/webp" />
-              <img class="static" src="/media/couchetard_static.jpg" alt="Couche-Tard" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/couchetard_static.webp">
-              <source src="/media/couchetard_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Couche-Tard <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="porschexpuma" onclick="openProjectModal('porschexpuma')" aria-label="View Porsche x PUMA project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/porschexpuma_static.webp" type="image/webp" />
-              <img class="static" src="/media/porschexpuma_static.webp" alt="Porsche x PUMA" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/porschexpuma_static.webp">
-              <source src="/media/porschexpuma_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche x PUMA <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="offonanisland" onclick="openProjectModal('offonanisland')" aria-label="View Off On An Island project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/offonanisland_static.webp" type="image/webp" />
-              <img class="static" src="/media/offonanisland_static.jpg" alt="Off On An Island" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/offonanisland_static.webp">
-              <source src="/media/offonanisland_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Off On An Island <span>Music Video</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="cayenne2024" onclick="openProjectModal('cayenne2024')" aria-label="View Porsche Cayenne Campaign project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/cayenne2024_static.webp" type="image/webp" />
-              <img class="static" src="/media/cayenne2024_static.jpg" alt="Porsche Cayenne 2024" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/cayenne2024_static.webp">
-              <source src="/media/cayenne2024_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche Cayenne Campaign <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="pecdakar" onclick="openProjectModal('pecdakar')" aria-label="View PEC Porsche 911 Dakar project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/pecdakar_static.webp" type="image/webp" />
-              <img class="static" src="/media/pecdakar_static.jpg" alt="PEC Porsche 911 Dakar" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pecdakar_static.webp">
-              <source src="/media/pecdakar_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>PEC Porsche 911 Dakar <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="myporscheapp" onclick="openProjectModal('myporscheapp')" aria-label="View My Porsche App project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/myporscheapp_static.webp" type="image/webp" />
-              <img class="static" src="/media/myporscheapp_static.jpg" alt="My Porsche App" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/myporscheapp_static.webp">
-              <source src="/media/myporscheapp_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>My Porsche App <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="pcv" onclick="openProjectModal('pcv')" aria-label="View Porsche Taycan EV Roadtrip project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/pcv_static.webp" type="image/webp" />
-              <img class="static" src="/media/pcv_static.jpg" alt="Porsche Taycan EV Roadtrip" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pcv_static.webp">
-              <source src="/media/pcv_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche Taycan EV Roadtrip <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="toyotarav42026" onclick="openProjectModal('toyotarav42026')" aria-label="View Toyota RAV4 2026 Launch project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/toyotarav42026_static.webp" type="image/webp" />
-              <img class="static" src="/media/toyotarav42026_static.webp" alt="Toyota RAV4 2026 Launch" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/toyotarav42026_static.webp">
-              <source src="/media/toyotarav42026_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Toyota RAV4 2026 Launch <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="canadiantire" onclick="openProjectModal('canadiantire')" aria-label="View Canadian Tire Motomaster Winter Edge II project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/canadiantire-wintertire_static.webp" type="image/webp" />
-              <img class="static" src="/media/canadiantire-wintertire_static.jpg" alt="Canadian Tire Motomaster Winter Edge II" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/canadiantire-wintertire_static.webp">
-              <source src="/media/canadiantire-wintertire_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Canadian Tire Motomaster Winter Edge II <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="vinfast" onclick="openProjectModal('vinfast')" aria-label="View VinFast Boundless Together project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/vinfast_static.webp" type="image/webp" />
-              <img class="static" src="/media/vinfast_static.jpg" alt="VinFast Boundless Together" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/vinfast_static.webp">
-              <source src="/media/vinfast_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>VinFast Boundless Together <span>Commercial</span></h3></div>
-        </button>
-
-        <button class="tile" data-project-id="volkswagen-walkaround" onclick="openProjectModal('volkswagen-walkaround')" aria-label="View Get To Know Your Volkswagen Series project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/volkswagen-walkaround_static.webp" type="image/webp" />
-              <img class="static" src="/media/volkswagen-walkaround_static.webp" alt="Get To Know Your Volkswagen Series" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/volkswagen-walkaround_static.webp">
-              <source src="/media/volkswagen-walkaround_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Get To Know Your Volkswagen Series <span>Commercial</span></h3></div>
-        </button>
-
+        ))}
       </div>
       </main>
       
