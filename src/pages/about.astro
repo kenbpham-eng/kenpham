@@ -32,12 +32,8 @@ const title = "Ken Pham | About";
     <meta name="twitter:title" content="Ken Pham | About" />
     <meta name="twitter:description" content="Ken Pham is a Vietnamese-Canadian director, writer, and producer. His path to filmmaking began in dance." />
     <meta name="twitter:image" content="https://www.kenpham.ca/images/og-kenpham.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
+    <!-- Self-hosted font (see main.css): preload the main file so text renders in Instrument Sans sooner -->
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
       
@@ -144,7 +140,12 @@ const title = "Ken Pham | About";
         </div>
 
         <div class="about-image">
-          <img src="/images/about-kenpham.webp" alt="Ken Pham" width="2033" height="2544" loading="lazy" />
+          <!-- The page's largest image: loaded early, and the browser picks the smallest file that's sharp at its
+               displayed width (2/5 of the content column beside the bio, or full width on phones) -->
+          <img src="/images/about-kenpham-800.webp"
+               srcset="/images/about-kenpham-800.webp 800w, /images/about-kenpham-1200.webp 1200w"
+               sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1023px) calc((100vw - 128px) * 0.4), calc((100vw - 432px) * 0.4)"
+               alt="Ken Pham" width="2033" height="2544" fetchpriority="high" decoding="async" />
         </div>
       </main>
       

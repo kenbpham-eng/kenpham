@@ -1,6 +1,6 @@
 ---
-// ProjectModal.astro - Lightweight modal component for project galleries
-// No SSR data loading - uses JSON and vanilla JS for interactivity
+// The project window ("theatre mode"). Static markup only: the script below fills it from
+// /data/projects.json when a tile, a list link or a #project-id URL opens a project.
 ---
 
 <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
@@ -46,10 +46,6 @@
 
         <div class="video-info-right" id="video-info-right">
 
-          <div id="modal-links" class="modal-links" style="display: none;">
-            <div class="links-list" id="links-list"></div>
-          </div>
-
           <div class="modal-description" id="modal-description"></div>
 
           <div id="modal-featuring" class="modal-featuring" style="display: none;">
@@ -77,22 +73,10 @@
         </div>
       </div>
 
-      <div id="modal-vimeo-vertical-sections" class="modal-vimeo-vertical-sections" style="display: none;"></div>
-
       <div id="modal-gallery" class="modal-gallery" style="display: none;">
         <h3>STILLS</h3>
         <div class="gallery-grid" id="gallery-grid"></div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- Video theater overlay for Vimeo embeds -->
-<div id="video-theater" class="video-theater" aria-hidden="true" style="display:none;">
-  <button id="video-theater-close" class="video-theater-close" aria-label="Close video">×</button>
-  <div class="video-theater-inner">
-    <div class="video-theater-wrapper">
-      <iframe id="video-theater-iframe" src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 </div>
@@ -239,7 +223,6 @@
   }
 
 
-
   .modal-content {
     position: relative;
     width: min(1480px, 94vw);
@@ -368,7 +351,8 @@
   .featuring-laurel:empty { display: none; }
 
   .featuring-laurel img {
-    max-width: 30px;
+    max-width: 150px;
+    width: auto;
     height: auto;
     display: block;
   }
@@ -391,31 +375,8 @@
     line-height: 1.6;
   }
 
-  .modal-description .description-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .modal-description .description-label {
-    color: var(--m-muted) !important;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 500;
-  }
-
-  .modal-description .description-value {
-    color: var(--m-ink) !important;
-    font-weight: 700;
-    font-size: 13px;
-  }
-
-
-
 
   .modal-credits h3,
-  .modal-links h3,
   .modal-press h3,
   .modal-awards h3,
   .modal-gallery h3 {
@@ -430,38 +391,6 @@
   .modal-credits {
     margin-bottom: 32px;
   }
-
-  .modal-links {
-    margin-bottom: 12px;
-  }
-
-  .links-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .links-list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 18px;
-    border: 1px solid var(--m-line);
-    color: var(--m-ink);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .links-list a:hover {
-    background: var(--m-ink);
-    color: #080808;
-  }
-
 
 
   .modal-press {
@@ -569,24 +498,6 @@
     color: #080808;
   }
 
-
-
-  .modal-vimeo-vertical-sections {
-    margin-bottom: 32px;
-  }
-
-  .vimeo-vertical-section {
-    margin-bottom: 24px;
-  }
-
-  .vimeo-vertical-section-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    opacity: 0.6;
-  }
 
   .vimeo-vertical-row {
     display: flex;
@@ -733,50 +644,8 @@
     .gallery-grid.gallery-grid--rows .gallery-lead { grid-column: 1 / -1; }
   }
 
-  /* Lightbox */
-  .video-theater {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-  }
-  .video-theater.active { display: flex; }
-  .video-theater-close {
-    position: absolute;
-    top: 24px;
-    right: 32px;
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 40px;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 10;
-    padding: 4px 8px;
-    opacity: 0.8;
-    transition: opacity 0.2s;
-  }
-  .video-theater-close:hover { opacity: 1; }
-  .video-theater-inner {
-    width: 90vw;
-    max-width: 1100px;
-  }
-  .video-theater-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
-  }
-  .video-theater-wrapper iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-  }
 
+  /* Lightbox */
   .lightbox-overlay {
     position: fixed;
     inset: 0;
@@ -863,59 +732,144 @@
 </style>
 
 <script define:vars={{ projectsUrl: '/data/projects.json' }}>
-  let projectsData = null;
-  let galleryLightboxIndex = 0;
-  let currentGalleryImages = [];
-  let modalInitialized = false;
-  let lightboxOpen = false;
-  let currentProjectIndex = 0;
-  let projectIds = [];
+  // ---------------------------------------------------------------------------------------------
+  // Constants
+  // ---------------------------------------------------------------------------------------------
+  const IFRAME_ALLOW = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+  const WIDE_RATIOS = ['16/9', '4/3'];        // cuts that play in the main (switcher) player
+  const DEFAULT_VERTICAL_RATIO = '9/16';
+  const LONE_VERTICAL_MAX_VH = 78;            // a project whose only video is vertical: cap its height
+  const SWITCHED_VERTICAL_MAX_VH = 70;        // a single vertical cut chosen with the cut buttons
+  const DESCRIPTION_HEAD_LINES = 2;           // synopsis or "Label: Value" lines before the credits
+  const FEATURING_PREFIX = 'Featuring:';
+  const SWIPE_LOCK_PX = 10;                   // movement before a swipe is judged horizontal or vertical
+  const SWIPE_TRIGGER_PX = 80;                // horizontal distance that browses or closes
+  const SWIPE_DRAG_RESISTANCE = 0.3;
+  const SWIPE_MAX_DRAG_PX = 100;
 
-  // Wait for DOM to be ready
+  // ---------------------------------------------------------------------------------------------
+  // Pure helpers (no DOM)
+  // ---------------------------------------------------------------------------------------------
+  const hasItems = (list) => Array.isArray(list) && list.length > 0;
+  const isWide = (embed) => WIDE_RATIOS.includes(embed.aspectRatio);
+
+  // "9/16" -> 0.5625
+  function ratioOf(embed) {
+    const [w, h] = (embed.aspectRatio || DEFAULT_VERTICAL_RATIO).split('/').map(Number);
+    return w / h;
+  }
+
+  // Padding-bottom that gives an embed wrapper the video's shape
+  const paddingFor = (embed) => `${100 / ratioOf(embed)}%`;
+
+  function embedIframe(embed, id = '') {
+    return `<iframe${id ? ` id="${id}"` : ''} src="${embed.src}" frameborder="0" allow="${IFRAME_ALLOW}" referrerpolicy="strict-origin-when-cross-origin" title="${embed.title}" allowfullscreen></iframe>`;
+  }
+
+  function embedItem(embed, itemStyle = '') {
+    return `
+      <div class="vimeo-embed-item" style="${itemStyle}">
+        <div class="vimeo-embed-wrapper" style="padding-bottom:${paddingFor(embed)};">${embedIframe(embed)}</div>
+      </div>`;
+  }
+
+  // A vertical video shown on its own is capped to a share of the screen height and centred
+  const cappedVerticalStyle = (embed, maxVh) => `flex:none;width:min(100%, calc(${maxVh}vh * ${ratioOf(embed)}));`;
+
+  // The description's first lines are a synopsis or "Label: Value" lines (Client, Agency...);
+  // the rest are credits. Labelled head lines lead the credits; "Featuring:" is shown on its own.
+  function splitDescription(description = '') {
+    const lines = description.split('\n');
+    const head = lines.slice(0, DESCRIPTION_HEAD_LINES);
+    const isCredit = (line) => line.includes(':') && !line.trim().startsWith(FEATURING_PREFIX);
+    const toCredit = (line) => { const [role, name] = line.split(':').map((part) => part.trim()); return { role, name }; };
+    const featuringLine = lines.find((line) => line.trim().startsWith(FEATURING_PREFIX));
+    return {
+      synopsis: head.filter((line) => line.trim() && !line.includes(':')),
+      credits: [...head.filter(isCredit), ...lines.slice(DESCRIPTION_HEAD_LINES).filter((line) => line.trim() && isCredit(line))].map(toCredit),
+      featuring: featuringLine ? featuringLine.trim().slice(FEATURING_PREFIX.length).trim() : null,
+    };
+  }
+
+  // Same-shape stills sit in even rows: 3 across when the count divides by 3, else 2 across.
+  // An odd count that doesn't divide by 3 (5, 7), or a single still, opens with a full-width lead.
+  // Mixed portrait/landscape sets (layout: "masonry") keep staggered columns: pairs for 2 or 4.
+  function galleryLayout(count, isMasonry) {
+    if (isMasonry) return { rows: false, lead: false, pairs: count === 2 || count === 4 };
+    const lead = count === 1 || (count > 3 && count % 2 === 1 && count % 3 !== 0);
+    const rest = lead ? count - 1 : count;
+    return { rows: true, lead, pairs: rest % 3 !== 0 };
+  }
+
+  // Stills for the gallery; a project with no video and no gallery falls back to its tile still
+  function galleryImagesFor(project, stillsOnly) {
+    if (hasItems(project.gallery?.images)) return project.gallery.images;
+    if (stillsOnly && project.images) {
+      return project.images.map((img) => ({ ...img, full: img.full.replace(/\.(jpe?g|png)$/i, '.webp') }));
+    }
+    return [];
+  }
+
+  // Browse in the grid's reading order: the lead block's tiles carry data-seq (its side tiles are
+  // grouped in columns in the markup), then every other tile in page order
+  function gridProjectIds() {
+    const leadTiles = [...document.querySelectorAll('.portfolio-grid .tile[data-seq]')].sort((a, b) => a.dataset.seq - b.dataset.seq);
+    const otherTiles = document.querySelectorAll('.portfolio-grid .tile[data-project-id]:not([data-seq])');
+    return [...leadTiles, ...otherTiles].map((tile) => tile.dataset.projectId);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The project window
+  // ---------------------------------------------------------------------------------------------
   function initModal() {
-    const modal = document.getElementById('project-modal');
-    // Remember whether the visitor is using the keyboard or a pointer, so closing a project only
-    // returns focus (and its outline) to the tile when the project was opened from the keyboard
+    const $ = (id) => document.getElementById(id);
+    const modal = $('project-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    const el = {
+      loading: $('modal-loading'),
+      title: $('modal-title'),
+      metadata: $('modal-metadata'),
+      description: $('modal-description'),
+      featuring: $('modal-featuring'),
+      featuringLabel: $('featuring-label'),
+      featuringNames: $('featuring-names'),
+      featuringLaurel: $('featuring-laurel'),
+      credits: $('modal-credits'),
+      creditsList: $('credits-list'),
+      awards: $('modal-awards'),
+      awardsList: $('awards-list'),
+      press: $('modal-press'),
+      pressList: $('press-list'),
+      layout: $('video-info-layout'),
+      embeds: $('modal-vimeo-embeds'),
+      embedsGrid: $('vimeo-embeds-grid'),
+      switcherSlot: $('vimeo-switcher-slot'),
+      gallery: $('modal-gallery'),
+      galleryGrid: $('gallery-grid'),
+      lightbox: $('lightbox-overlay'),
+      lightboxImg: $('lightbox-image'),
+    };
+
+    let projectsData = null;
+    let projectIds = [];
+    let currentProjectIndex = 0;
+    let galleryImages = [];
+    let lightboxIndex = 0;
+    let lightboxOpen = false;
+
+    // Closing a project returns focus (and its outline) to the tile only if it was opened from the keyboard
     let lastInputWasKeyboard = false;
     let openedWithKeyboard = false;
     document.addEventListener('keydown', () => { lastInputWasKeyboard = true; }, true);
     document.addEventListener('pointerdown', () => { lastInputWasKeyboard = false; }, true);
-    const modalContent = modal.querySelector('.modal-content');
-    const modalLoading = document.getElementById('modal-loading');
-    const isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches;
 
-    // Swipe gesture variables
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchCurrentX = 0;
-    let isDragging = false;
-    let isHorizontalSwipe = null;
-    const modalClose = document.querySelector('.modal-close');
-    const descriptionEl = document.getElementById('modal-description');
-    const titleEl = document.getElementById('modal-title');
-    const metadataEl = document.getElementById('modal-metadata');
-    const featuringEl = document.getElementById('modal-featuring');
-    const featuringLabelEl = document.getElementById('featuring-label');
-    const featuringNamesEl = document.getElementById('featuring-names');
-    const featuringLaurelEl = document.getElementById('featuring-laurel');
-    const creditsEl = document.getElementById('modal-credits');
-    const creditsList = document.getElementById('credits-list');
-    const pressEl = document.getElementById('modal-press');
-    const pressList = document.getElementById('press-list');
-    const galleryEl = document.getElementById('modal-gallery');
-    const galleryGrid = document.getElementById('gallery-grid');
-    const lightbox = document.getElementById('lightbox-overlay');
-    const lightboxImg = document.getElementById('lightbox-image');
-    const lightboxClose = document.getElementById('lightbox-close');
-    const lightboxPrev = document.getElementById('lightbox-prev');
-    const lightboxNext = document.getElementById('lightbox-next');
+    const setVisible = (element, visible, display = 'block') => { element.style.display = visible ? display : 'none'; };
+    const setLoading = (on) => el.loading?.classList.toggle('visible', on);
 
-    // Lazy load projects data
     async function loadProjects() {
       if (projectsData) return projectsData;
       try {
-        const response = await fetch(projectsUrl);
-        projectsData = await response.json();
+        projectsData = await (await fetch(projectsUrl)).json();
         return projectsData;
       } catch (error) {
         console.error('Error loading projects:', error);
@@ -923,572 +877,302 @@
       }
     }
 
-    // Extract featuring line from description
-    function extractFeaturing(description) {
-      if (!description) return null;
-      const lines = description.split('\n');
-      const featuringLine = lines.find(line => line.trim().startsWith('Featuring:'));
-      if (!featuringLine) return null;
-      // Extract the names part after "Featuring:"
-      const featuringText = featuringLine.trim();
-      const names = featuringText.replace(/^Featuring:\s*/, '');
-      return names;
+    // ---- Sections of the window, one renderer each ----
+
+    function renderHeader(project) {
+      el.title.textContent = project.title;
+      el.metadata.textContent = project.metadata || '';
     }
 
-    // Parse credits from description (format: Role: Name\n)
-    function parseCredits(description) {
-      if (!description) return [];
-      // Skip first 2 lines (synopsis and blank), then get lines with colons but not Featuring line
-      const lines = description.split('\n').slice(2).filter(line => line.trim().includes(':') && !line.trim().startsWith('Featuring:'));
-      // Client / Agency / Production Company from the opening lines lead the credits, in their original order
-      const leading = description.split('\n').slice(0, 2).filter(line => line.includes(':') && !line.trim().startsWith('Featuring:'));
-      lines.unshift(...leading);
-      return lines.map(line => {
-        const [role, name] = line.split(':').map(s => s.trim());
-        return { role, name };
+    function renderSynopsis(lines) {
+      el.description.innerHTML = lines.map((line) => `<p>${line}</p>`).join('');
+    }
+
+    function renderFeaturing(names, laurels) {
+      el.featuringLaurel.innerHTML = (laurels || [])
+        .map((laurel) => `<img src="${laurel.src}" alt="${laurel.alt}" loading="lazy" />`).join('');
+      el.featuringLabel.textContent = names ? 'FEATURING' : '';
+      el.featuringNames.textContent = names || '';
+      setVisible(el.featuring, Boolean(names) || hasItems(laurels), 'flex');
+    }
+
+    function renderCredits(credits) {
+      el.creditsList.innerHTML = credits.map((credit) => `
+        <div class="credit-item">
+          <span class="credit-role">${credit.role}</span>
+          <span class="credit-name">${credit.name}</span>
+        </div>`).join('');
+      setVisible(el.credits, credits.length > 0);
+    }
+
+    // Awards and press share one look: external links whose underline draws under the text
+    function renderLinkList(section, list, items) {
+      list.innerHTML = (items || []).map((item) =>
+        `<a class="press-link" href="${item.url}" target="_blank" rel="noopener noreferrer"><span class="press-text">${item.title}</span></a>`
+      ).join('');
+      setVisible(section, hasItems(items));
+    }
+
+    // Wide cuts (and any extra vertical cuts) play one at a time in a single player; the cut buttons
+    // sit above the video, and only when there's more than one cut to choose between
+    function renderSwitcher(project) {
+      const cuts = project.vimeoEmbeds;
+      const verticalSections = project.vimeoVerticalSections || [];
+      el.embedsGrid.style.flexDirection = 'column';
+      el.embedsGrid.innerHTML = `
+        <div class="vimeo-switcher-buttons" id="vimeo-switcher-buttons">
+          ${cuts.map((cut, i) => `<button class="vimeo-switcher-btn${i === 0 ? ' active' : ''}" data-index="${i}" data-type="wide">▶ ${cut.title}</button>`).join('')}
+          ${verticalSections.map((section, i) => `<button class="vimeo-switcher-btn" data-index="${i}" data-type="vertical">▶ ${section.title}</button>`).join('')}
+        </div>
+        <div id="vimeo-16x9-player" style="flex:none;width:100%;">
+          <div class="vimeo-embed-wrapper" style="padding-bottom:${paddingFor(isWide(cuts[0]) ? cuts[0] : { aspectRatio: '16/9' })};">${embedIframe(cuts[0], 'vimeo-switcher-iframe')}</div>
+        </div>`;
+
+      const buttons = el.embedsGrid.querySelectorAll('.vimeo-switcher-btn');
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.toggle('active', b === button));
+        const index = Number(button.dataset.index);
+        if (button.dataset.type === 'vertical') showVerticalCut(verticalSections[index]);
+        else showWideCut(cuts[index]);
+      }));
+
+      const buttonRow = $('vimeo-switcher-buttons');
+      if (cuts.length + verticalSections.length > 1) el.switcherSlot.appendChild(buttonRow);
+      else buttonRow.remove();
+    }
+
+    function showWideCut(cut) {
+      const verticalRow = $('vimeo-inline-vertical');
+      if (verticalRow) {
+        verticalRow.querySelectorAll('iframe').forEach((frame) => { frame.src = ''; });
+        verticalRow.style.display = 'none';
+      }
+      $('vimeo-16x9-player').style.display = 'block';
+      const iframe = $('vimeo-switcher-iframe');
+      iframe.src = cut.src;
+      iframe.title = cut.title;
+    }
+
+    function showVerticalCut(section) {
+      const player = $('vimeo-16x9-player');
+      $('vimeo-switcher-iframe').src = ''; // stop the wide cut
+      player.style.display = 'none';
+      let verticalRow = $('vimeo-inline-vertical');
+      if (!verticalRow) {
+        verticalRow = document.createElement('div');
+        verticalRow.id = 'vimeo-inline-vertical';
+        player.after(verticalRow);
+      }
+      // Match the wide player's width, or the flex column sizes the row at its min-width
+      Object.assign(verticalRow.style, { flex: 'none', width: '100%', display: 'block' });
+      const single = section.embeds.length === 1;
+      verticalRow.innerHTML = `<div class="vimeo-vertical-row">${section.embeds
+        .map((embed) => embedItem(embed, single ? cappedVerticalStyle(embed, SWITCHED_VERTICAL_MAX_VH) : '')).join('')}</div>`;
+    }
+
+    // Projects whose videos are all vertical show them side by side; a lone one is capped and centred
+    function renderVerticalRow(embeds) {
+      const single = embeds.length === 1;
+      el.embedsGrid.style.flexDirection = 'row';
+      el.embedsGrid.innerHTML = embeds
+        .map((embed) => embedItem(embed, single ? `${cappedVerticalStyle(embed, LONE_VERTICAL_MAX_VH)}margin:0 auto;` : ''))
+        .join('');
+    }
+
+    function renderVideo(project) {
+      el.switcherSlot.innerHTML = ''; // the previous project's cut buttons
+      const embeds = project.vimeoEmbeds;
+      setVisible(el.embeds, hasItems(embeds));
+      if (!hasItems(embeds)) return;
+      if (embeds.some(isWide)) renderSwitcher(project);
+      else renderVerticalRow(embeds);
+    }
+
+    function renderGallery(project, stillsOnly) {
+      const images = galleryImagesFor(project, stillsOnly);
+      galleryImages = images.map((img) => ({ src: img.full, thumb: img.thumb || img.full, alt: img.alt || project.title }));
+      setVisible(el.gallery, galleryImages.length > 0);
+      if (!galleryImages.length) { el.galleryGrid.innerHTML = ''; return; }
+
+      const layout = galleryLayout(galleryImages.length, project.gallery?.layout === 'masonry');
+      el.galleryGrid.classList.toggle('gallery-grid--rows', layout.rows);
+      el.galleryGrid.classList.toggle('gallery-grid--pairs', layout.pairs);
+      el.galleryGrid.style.setProperty('--still-ratio', project.gallery?.aspectRatio || '16 / 9');
+      // The grid shows the lighter thumbs; a full-width lead still and the lightbox use the full image
+      el.galleryGrid.innerHTML = galleryImages.map((img, i) => {
+        const isLead = layout.lead && i === 0;
+        return `<img src="${isLead ? img.src : img.thumb}" alt="${img.alt}" loading="lazy" data-index="${i}"${isLead ? ' class="gallery-lead"' : ''} />`;
+      }).join('');
+      el.galleryGrid.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(Number(img.dataset.index) || 0));
       });
     }
 
-    // Open modal with project data
-    window.openProjectModal = async function(projectId, showLoading = true) {
-      // Show loading spinner
-      if (showLoading && modalLoading) {
-        modalLoading.classList.add('visible');
-      }
+    // ---- Opening and closing ----
 
-      const data = await loadProjects();
-      if (!data) {
-        if (modalLoading) modalLoading.classList.remove('visible');
-        return;
-      }
-
-      // Build project IDs list for navigation
-      // Browse in the grid's order, and only projects that are live on the page
-      // Reading order: the lead block's tiles carry data-seq (its side tiles are grouped in columns), then the rest
-      const leadIds = [...document.querySelectorAll('.portfolio-grid .tile[data-seq]')].sort((a, b) => a.dataset.seq - b.dataset.seq).map(t => t.dataset.projectId);
-      const gridIds = [...leadIds, ...[...document.querySelectorAll('.portfolio-grid .tile[data-project-id]:not([data-seq])')].map(t => t.dataset.projectId)];
-      projectIds = gridIds.length ? gridIds : data.projects.map(p => p.id);
-      currentProjectIndex = projectIds.indexOf(projectId);
-
-      const project = data.projects.find(p => p.id === projectId);
-      if (!project) {
-        if (modalLoading) modalLoading.classList.remove('visible');
-        return;
-      }
-
-      // Hide loading spinner
-      if (modalLoading) {
-        modalLoading.classList.remove('visible');
-      }
-
-      titleEl.textContent = project.title;
-      if (project.metadata) {
-        metadataEl.textContent = project.metadata;
-      } else {
-        metadataEl.textContent = '';
-      }
-      
-      // Format description with label/value pairs
-      // Only the synopsis shows here; Client / Agency / Production Company lead the credits instead (see parseCredits)
-      const descLines = project.description.split('\n').slice(0, 2)
-        .filter(line => line.trim() && !line.includes(':'));
-      descriptionEl.innerHTML = descLines.map(line => {
-        if (line.includes(':')) {
-          const [label, value] = line.split(':').map(s => s.trim());
-          return `
-            <div class="description-item">
-              <span class="description-label">${label}</span>
-              <span class="description-value">${value}</span>
-            </div>
-          `;
-        }
-        return `<p style="margin: 0; line-height: 1.6;">${line}</p>`;
-      }).join('');
-
-      // Handle featuring
-      const featuringNames = extractFeaturing(project.description);
-      // Check if project has laurel images
-      let hasLaurel = false;
-      if (projectId === 'thatwhichisheard') {
-        featuringLaurelEl.innerHTML = '<img src="/portfolio/thatwhichisheard/DOCNYC25_Laurels_OfficialSelection_White.png" alt="DOC NYC 2025 Official Selection" loading="lazy" style="max-width: 150px; height: auto; display: block; width: auto;" />';
-        hasLaurel = true;
-      } else if (projectId === 'halfwaybroken') {
-        featuringLaurelEl.innerHTML = '<img src="/portfolio/halfwaybroken/cropped-1.-TIMVF-logo-PNG.png" alt="Toronto International Music Video Festival" loading="lazy" style="max-width: 150px; height: auto; display: block; width: auto;" />';
-        hasLaurel = true;
-      } else if (projectId === 'thehallpass' && project.laurels && project.laurels.length > 0) {
-        featuringLaurelEl.innerHTML = project.laurels.map(laurel => `<img src="${laurel.src}" alt="${laurel.alt}" loading="lazy" style="max-width: 150px; height: auto; display: block; width: auto;" />`).join('');
-        hasLaurel = true;
-      } else {
-        featuringLaurelEl.innerHTML = '';
-      }
-
-      if (featuringNames) {
-        featuringLabelEl.textContent = 'FEATURING';
-        featuringNamesEl.textContent = featuringNames;
-        featuringEl.style.display = 'flex';
-      } else if (hasLaurel) {
-        featuringLabelEl.textContent = '';
-        featuringNamesEl.textContent = '';
-        featuringEl.style.display = 'flex';
-      } else {
-        featuringEl.style.display = 'none';
-      }
-
-      // Handle credits
-      const credits = parseCredits(project.description);
-      if (credits.length > 0) {
-        creditsEl.style.display = 'block';
-        creditsList.innerHTML = '';
-        credits.forEach(credit => {
-          const item = document.createElement('div');
-          item.className = 'credit-item';
-          item.innerHTML = `
-            <span class="credit-role">${credit.role}</span>
-            <span class="credit-name">${credit.name}</span>
-          `;
-          creditsList.appendChild(item);
-        });
-      } else {
-        creditsEl.style.display = 'none';
-      }
-
-      // Handle watch links (if available in project data)
-      const linksEl = document.getElementById('modal-links');
-      const linksList = document.getElementById('links-list');
-      if (project.links && project.links.length > 0) {
-        linksEl.style.display = 'block';
-        linksList.innerHTML = '';
-        project.links.forEach(item => {
-          const link = document.createElement('a');
-          link.href = '#';
-          link.innerHTML = `▶ ${item.title}`;
-          link.addEventListener('click', (e) => {
-            e.preventDefault();
-            openVideoTheater(item.url);
-          });
-          linksList.appendChild(link);
-        });
-      } else {
-        linksEl.style.display = 'none';
-      }
-
-      // Handle press (if available in project data)
-      if (project.press && project.press.length > 0) {
-        pressEl.style.display = 'block';
-        pressList.innerHTML = '';
-        project.press.forEach(item => {
-          const link = document.createElement('a');
-          link.className = 'press-link';
-          link.href = item.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.innerHTML = `<span class="press-text">${item.title}</span>`;
-          pressList.appendChild(link);
-        });
-      } else {
-        pressEl.style.display = 'none';
-      }
-
-      // Handle awards (if available in project data)
-      const awardsEl = document.getElementById('modal-awards');
-      const awardsList = document.getElementById('awards-list');
-      if (project.awards && project.awards.length > 0) {
-        awardsEl.style.display = 'block';
-        awardsList.innerHTML = '';
-        project.awards.forEach(item => {
-          const link = document.createElement('a');
-          link.className = 'press-link';
-          link.href = item.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.innerHTML = `<span class="press-text">${item.title}</span>`;
-          awardsList.appendChild(link);
-        });
-      } else {
-        awardsEl.style.display = 'none';
-      }
-
-      // Handle vimeo embeds
-      const vimeoEmbedsEl = document.getElementById('modal-vimeo-embeds');
-      // Vertical cuts default to 9:16; a lone vertical is capped at 70vh tall so it fits on screen
-      const vertRatio = (e) => { const [w, h] = (e.aspectRatio || '9/16').split('/').map(Number); return w / h; };
-      const vertItemStyle = (e, count) => count === 1 ? `flex:none;width:min(100%, calc(70vh * ${vertRatio(e)}));` : '';
-      const vimeoEmbedsGrid = document.getElementById('vimeo-embeds-grid');
-      const videoInfoLayout = document.getElementById('video-info-layout');
-      const switcherSlot = document.getElementById('vimeo-switcher-slot');
-      switcherSlot.innerHTML = ''; // clear the previous project's cut buttons
-      if (project.vimeoEmbeds && project.vimeoEmbeds.length > 0) {
-        vimeoEmbedsEl.style.display = 'block';
-        const is16x9 = project.vimeoEmbeds.some(e => e.aspectRatio === '16/9' || e.aspectRatio === '4/3');
-        const isSingleVertical = !is16x9 && project.vimeoEmbeds.length === 1;
-        if (isSingleVertical) {
-          videoInfoLayout.classList.add('side-by-side');
-        } else {
-          videoInfoLayout.classList.remove('side-by-side');
-        }
-        if (is16x9) {
-          // Switcher UI: one video at a time with buttons
-          const firstEmbed = project.vimeoEmbeds[0];
-          const verticalSections = project.vimeoVerticalSections || [];
-          vimeoEmbedsGrid.style.flexDirection = 'column';
-          vimeoEmbedsGrid.innerHTML = `
-            <div class="vimeo-switcher-buttons" id="vimeo-switcher-buttons">
-              ${project.vimeoEmbeds.map((e, i) => `
-                <button class="vimeo-switcher-btn${i === 0 ? ' active' : ''}" data-index="${i}" data-type="16x9">▶ ${e.title}</button>
-              `).join('')}
-              ${verticalSections.map((s, i) => `
-                <button class="vimeo-switcher-btn" data-index="${i}" data-type="vertical">▶ ${s.title}</button>
-              `).join('')}
-            </div>
-            <div id="vimeo-16x9-player" style="flex:none;width:100%;">
-              <div class="vimeo-embed-wrapper" style="padding-bottom:${project.vimeoEmbeds[0].aspectRatio === '4/3' ? '75%' : '56.25%'};">
-                <iframe id="vimeo-switcher-iframe" src="${firstEmbed.src}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${firstEmbed.title}" allowfullscreen></iframe>
-              </div>
-            </div>
-          `;
-          // Wire up buttons
-          const embeds = project.vimeoEmbeds;
-          const vertSectionsEl = document.getElementById('modal-vimeo-vertical-sections');
-          vimeoEmbedsGrid.querySelectorAll('.vimeo-switcher-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              switcherSlot.querySelectorAll('.vimeo-switcher-btn').forEach(b => b.classList.remove('active'));
-              btn.classList.add('active');
-              const type = btn.getAttribute('data-type');
-              const idx = parseInt(btn.getAttribute('data-index'), 10);
-              const player16x9 = document.getElementById('vimeo-16x9-player');
-              if (type === 'vertical') {
-                // Stop 16x9 iframe and hide player
-                const iframe = document.getElementById('vimeo-switcher-iframe');
-                if (iframe) iframe.src = '';
-                player16x9.style.display = 'none';
-                videoInfoLayout.classList.remove('side-by-side');
-                videoInfoLayout.classList.remove('vertical-active');
-                // Render vertical row in place of 16x9 player
-                let inlineVert = document.getElementById('vimeo-inline-vertical');
-                if (!inlineVert) {
-                  inlineVert = document.createElement('div');
-                  inlineVert.id = 'vimeo-inline-vertical';
-                  player16x9.parentNode.insertBefore(inlineVert, player16x9.nextSibling);
-                }
-                const section = verticalSections[idx];
-                // Match the 16x9 player: without this the flex column sizes the row at its min-width and the video overflows the credits
-                inlineVert.style.flex = 'none';
-                inlineVert.style.width = '100%';
-                inlineVert.style.display = 'block';
-                inlineVert.innerHTML = `<div class="vimeo-vertical-row">${section.embeds.map(e => `
-                  <div class="vimeo-embed-item" style="${vertItemStyle(e, section.embeds.length)}">
-                    <div class="vimeo-embed-wrapper" style="padding-bottom:${100 / vertRatio(e)}%;">
-                      <iframe src="${e.src}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${e.title}" allowfullscreen></iframe>
-                    </div>
-                  </div>`).join('')}
-                </div>`;
-              } else {
-                // Hide vertical inline, stop its iframes
-                const inlineVert = document.getElementById('vimeo-inline-vertical');
-                if (inlineVert) {
-                  inlineVert.querySelectorAll('iframe').forEach(f => { f.src = ''; });
-                  inlineVert.style.display = 'none';
-                }
-                videoInfoLayout.classList.remove('side-by-side');
-                videoInfoLayout.classList.remove('vertical-active');
-                player16x9.style.display = 'block';
-                const iframe = document.getElementById('vimeo-switcher-iframe');
-                iframe.src = embeds[idx].src;
-                iframe.title = embeds[idx].title;
-              }
-            });
-          });
-          // Theatre layout: the cut buttons live in the right column with the title,
-          // and only when there's more than one cut to choose between
-          const btnRow = document.getElementById('vimeo-switcher-buttons');
-          if (project.vimeoEmbeds.length + verticalSections.length > 1) switcherSlot.appendChild(btnRow);
-          else btnRow.remove();
-        } else {
-          vimeoEmbedsGrid.style.flexDirection = is16x9 ? 'column' : 'row';
-          vimeoEmbedsGrid.innerHTML = project.vimeoEmbeds.map(embed => {
-            const padding = embed.aspectRatio === '16/9' ? '56.25%' : embed.aspectRatio === '4/3' ? '75%' : `${100 / vertRatio(embed)}%`;
-            // A lone vertical video is capped to the screen height and centred instead of filling the column
-            const itemStyle = is16x9 ? 'flex:none;width:100%;'
-              : project.vimeoEmbeds.length === 1 ? `flex:none;width:min(100%, calc(78vh * ${vertRatio(embed)}));margin:0 auto;` : '';
-            return `
-              <div class="vimeo-embed-item" style="${itemStyle}">
-                <div class="vimeo-embed-wrapper" style="padding-bottom:${padding};">
-                  <iframe src="${embed.src}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${embed.title}" allowfullscreen></iframe>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      } else {
-        vimeoEmbedsEl.style.display = 'none';
-        videoInfoLayout.classList.remove('side-by-side');
-      }
-      // Stills-only projects: no media column; the text sits left and the gallery follows below
-      const stillsOnly = !(project.vimeoEmbeds && project.vimeoEmbeds.length) && !(project.vimeoVerticalSections && project.vimeoVerticalSections.length);
-      videoInfoLayout.classList.toggle('stills-only', stillsOnly);
-
-      // Handle vertical video sections
-      const vimeoVerticalSectionsEl = document.getElementById('modal-vimeo-vertical-sections');
-      if (project.vimeoVerticalSections && project.vimeoVerticalSections.length > 0) {
-        // Hide by default if there are also 16x9 embeds (button-triggered), else show immediately
-        const has16x9 = project.vimeoEmbeds && project.vimeoEmbeds.some(e => e.aspectRatio === '16/9' || e.aspectRatio === '4/3');
-        vimeoVerticalSectionsEl.style.display = has16x9 ? 'none' : 'block';
-        vimeoVerticalSectionsEl.innerHTML = project.vimeoVerticalSections.map(section => `
-          <div class="vimeo-vertical-section">
-            <div class="vimeo-vertical-section-title">${section.title}</div>
-            <div class="vimeo-vertical-row">
-              ${section.embeds.map(embed => `
-                <div class="vimeo-embed-item" style="${vertItemStyle(embed, section.embeds.length)}">
-                  <div class="vimeo-embed-wrapper" style="padding-bottom:${100 / vertRatio(embed)}%;">
-                    <iframe src="${embed.src}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${embed.title}" allowfullscreen></iframe>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
-      } else {
-        vimeoVerticalSectionsEl.style.display = 'none';
-      }
-
-      // Handle gallery
-      // No video and no gallery: fall back to the tile's still so the window isn't text only
-      const galleryImages = (project.gallery && project.gallery.images && project.gallery.images.length) ? project.gallery.images
-        : (stillsOnly && project.images ? project.images.map(img => ({ ...img, full: img.full.replace(/\.(jpe?g|png)$/i, '.webp') })) : []);
-      if (galleryImages.length > 0) {
-        galleryEl.style.display = 'block';
-        // Grid shows the lighter thumb; the lightbox opens the full image
-        currentGalleryImages = galleryImages.map(img => ({ src: img.full, thumb: img.thumb || img.full, alt: img.alt || project.title }));
-        // Same-shape stills sit in even rows: 3 across when the count divides by 3, else 2 across.
-        // An odd count that doesn't divide by 3 (5, 7) opens with one full-width lead still.
-        // Mixed portrait/landscape sets (layout: "masonry") keep the staggered columns.
-        const n = currentGalleryImages.length;
-        const rows = !(project.gallery && project.gallery.layout === 'masonry');
-        const lead = rows && ((n > 3 && n % 2 === 1 && n % 3 !== 0) || n === 1);
-        const rest = lead ? n - 1 : n;
-        galleryGrid.classList.toggle('gallery-grid--rows', rows);
-        galleryGrid.classList.toggle('gallery-grid--pairs', !rows ? (n === 2 || n === 4) : rest % 3 !== 0);
-        galleryGrid.style.setProperty('--still-ratio', (project.gallery && project.gallery.aspectRatio) || '16 / 9');
-        galleryGrid.innerHTML = currentGalleryImages.map((img, idx) =>
-          `<img src="${idx === 0 && lead ? img.src : img.thumb}" alt="${img.alt}" loading="lazy" data-index="${idx}"${idx === 0 && lead ? ' class="gallery-lead"' : ''} />`
-        ).join('');
-        // Click to open lightbox
-        galleryGrid.querySelectorAll('img').forEach(imgEl => {
-          imgEl.addEventListener('click', () => {
-            const idx = parseInt(imgEl.getAttribute('data-index'), 10) || 0;
-            openLightbox(idx);
-          });
-        });
-      } else {
-        galleryEl.style.display = 'none';
-        galleryGrid.innerHTML = '';
-      }
-
-      // Always start modal scroll position at the top
-      if (modalContent) {
-        modalContent.scrollTop = 0;
-      }
-
-      if (!modal.classList.contains('active')) openedWithKeyboard = lastInputWasKeyboard; // first open, not browsing
+    function showModal(project) {
+      modalContent.scrollTop = 0;
+      if (!modal.classList.contains('active')) openedWithKeyboard = lastInputWasKeyboard; // a fresh open, not browsing
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      // Keyboard/screen-reader users start inside the dialog; the page behind can't be tabbed into
-      document.querySelectorAll('.wrap, .site-sidebar').forEach(el => { el.inert = true; });
-      modalContent.focus({ preventScroll: true }); // focus the dialog itself: no outline flashes on the close button
-      // Analytics: which projects visitors actually open (Plausible custom event)
+      // Keyboard and screen-reader users start inside the dialog; the page behind can't be tabbed into
+      document.querySelectorAll('.wrap, .site-sidebar').forEach((node) => { node.inert = true; });
+      modalContent.focus({ preventScroll: true }); // the dialog itself, so no outline flashes on the close button
       if (window.plausible) window.plausible('Project Open', { props: { project: project.title } });
+      requestAnimationFrame(() => { modalContent.scrollTop = 0; }); // and again once it's on screen
+    }
 
-      // Ensure scroll is at top after activation/animation as well
-      if (modalContent) {
-        requestAnimationFrame(() => {
-          modalContent.scrollTop = 0;
-        });
-      }
+    window.openProjectModal = async function (projectId, showLoading = true) {
+      if (showLoading) setLoading(true);
+      const data = await loadProjects();
+      const project = data?.projects.find((p) => p.id === projectId);
+      setLoading(false);
+      if (!project) return;
+
+      const gridIds = gridProjectIds();
+      projectIds = gridIds.length ? gridIds : data.projects.map((p) => p.id);
+      currentProjectIndex = projectIds.indexOf(projectId);
+
+      const { synopsis, credits, featuring } = splitDescription(project.description);
+      const stillsOnly = !hasItems(project.vimeoEmbeds) && !hasItems(project.vimeoVerticalSections);
+      renderHeader(project);
+      renderSynopsis(synopsis);
+      renderFeaturing(featuring, project.laurels);
+      renderCredits(credits);
+      renderLinkList(el.press, el.pressList, project.press);
+      renderLinkList(el.awards, el.awardsList, project.awards);
+      renderVideo(project);
+      el.layout.classList.toggle('stills-only', stillsOnly);
+      renderGallery(project, stillsOnly);
+      showModal(project);
     };
 
-    // Video theater
-    const videoTheater = document.getElementById('video-theater');
-    const videoTheaterIframe = document.getElementById('video-theater-iframe');
-    const videoTheaterClose = document.getElementById('video-theater-close');
-
-    function vimeoEmbedUrl(url) {
-      // Convert https://vimeo.com/ID/HASH?... to https://player.vimeo.com/video/ID?h=HASH&autoplay=1
-      const match = url.match(/vimeo\.com\/(\d+)\/([a-f0-9]+)/);
-      if (match) return `https://player.vimeo.com/video/${match[1]}?h=${match[2]}&autoplay=1&color=fff`;
-      return url;
+    function stopVideos() {
+      // Re-setting an iframe's src stops its playback
+      el.embedsGrid.querySelectorAll('iframe').forEach((frame) => { frame.src = frame.src; });
     }
 
-    function openVideoTheater(url) {
-      videoTheaterIframe.src = vimeoEmbedUrl(url);
-      videoTheater.style.display = 'flex';
-      videoTheater.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeVideoTheater() {
-      videoTheater.style.display = 'none';
-      videoTheater.setAttribute('aria-hidden', 'true');
-      videoTheaterIframe.src = '';
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      document.querySelectorAll('.wrap, .site-sidebar').forEach((node) => { node.inert = false; });
+      const lastTile = document.querySelector(`.tile[data-project-id="${projectIds[currentProjectIndex]}"]`);
+      if (openedWithKeyboard && lastTile) lastTile.focus({ preventScroll: true });
+      else if (modal.contains(document.activeElement)) document.activeElement.blur();
+      modalContent.scrollTop = 0;
+      stopVideos();
     }
 
-    if (videoTheaterClose) videoTheaterClose.addEventListener('click', closeVideoTheater);
-    if (videoTheater) videoTheater.addEventListener('click', (e) => {
-      if (e.target === videoTheater || e.target === videoTheater.querySelector('.video-theater-inner')) closeVideoTheater();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && videoTheater.style.display === 'flex') closeVideoTheater();
-    });
+    function browse(step) {
+      if (!projectIds.length) return;
+      const nextIndex = (currentProjectIndex + step + projectIds.length) % projectIds.length;
+      window.openProjectModal(projectIds[nextIndex], false);
+    }
+
+    // ---- Lightbox (enlarged stills) ----
 
     function openLightbox(index) {
-      if (!currentGalleryImages || currentGalleryImages.length === 0) return;
-      galleryLightboxIndex = Math.max(0, Math.min(index, currentGalleryImages.length - 1));
-      const img = currentGalleryImages[galleryLightboxIndex];
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt || 'Preview';
-      lightbox.classList.add('active');
-      lightbox.style.display = 'flex';
-      lightbox.setAttribute('aria-hidden', 'false');
+      if (!galleryImages.length) return;
+      lightboxIndex = Math.max(0, Math.min(index, galleryImages.length - 1));
+      const img = galleryImages[lightboxIndex];
+      el.lightboxImg.src = img.src;
+      el.lightboxImg.alt = img.alt || 'Preview';
+      el.lightbox.classList.add('active');
+      el.lightbox.style.display = 'flex';
+      el.lightbox.setAttribute('aria-hidden', 'false');
       lightboxOpen = true;
       document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('active');
-      lightbox.style.display = 'none';
-      lightbox.setAttribute('aria-hidden', 'true');
+      el.lightbox.classList.remove('active');
+      el.lightbox.style.display = 'none';
+      el.lightbox.setAttribute('aria-hidden', 'true');
       lightboxOpen = false;
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden'; // the project window is still open underneath
     }
 
-    function stepLightbox(delta) {
+    function stepLightbox(step) {
       if (!lightboxOpen) return;
-      const nextIndex = (galleryLightboxIndex + delta + currentGalleryImages.length) % currentGalleryImages.length;
-      openLightbox(nextIndex);
+      openLightbox((lightboxIndex + step + galleryImages.length) % galleryImages.length);
     }
 
-    // Close modal
-    function closeModal() {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      document.querySelectorAll('.wrap, .site-sidebar').forEach(el => { el.inert = false; });
-      const lastTile = document.querySelector(`.tile[data-project-id="${projectIds[currentProjectIndex]}"]`);
-      if (openedWithKeyboard && lastTile) lastTile.focus({ preventScroll: true });
-      else if (document.activeElement && modal.contains(document.activeElement)) document.activeElement.blur();
-      if (modalContent) modalContent.scrollTop = 0;
-      // Stop vimeo embeds
-      const vimeoEmbedsGrid = document.getElementById('vimeo-embeds-grid');
-      if (vimeoEmbedsGrid) vimeoEmbedsGrid.querySelectorAll('iframe').forEach(f => { f.src = f.src; });
-      const vimeoVertSections = document.getElementById('modal-vimeo-vertical-sections');
-      if (vimeoVertSections) vimeoVertSections.querySelectorAll('iframe').forEach(f => { f.src = f.src; });
-    }
+    // ---- Controls ----
 
-    // Event listeners
-    modalClose.addEventListener('click', () => {
+    modal.querySelector('.modal-close').addEventListener('click', () => {
       if (lightboxOpen) closeLightbox();
       closeModal();
     });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    $('theatre-prev').addEventListener('click', () => browse(-1));
+    $('theatre-next').addEventListener('click', () => browse(1));
 
-    // Lightbox controls
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
-    lightboxNext.addEventListener('click', () => stepLightbox(1));
+    $('lightbox-close').addEventListener('click', closeLightbox);
+    el.lightbox.addEventListener('click', (e) => { if (e.target === el.lightbox) closeLightbox(); });
+    $('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+    $('lightbox-next').addEventListener('click', () => stepLightbox(1));
 
-    // Keyboard controls
+    // Arrow keys step through stills when the lightbox is open, otherwise through projects
     document.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (lightboxOpen) {
         if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') stepLightbox(-1);
-        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (step) stepLightbox(step);
         return;
       }
       if (!modal.classList.contains('active')) return;
       if (e.key === 'Escape') closeModal();
-      // Arrow keys to navigate between projects
-      if (e.key === 'ArrowLeft') navigateProject(-1);
-      if (e.key === 'ArrowRight') navigateProject(1);
+      if (step) browse(step);
     });
 
-    // Navigate to next/previous project
-    document.getElementById('theatre-prev').addEventListener('click', () => navigateProject(-1));
-    document.getElementById('theatre-next').addEventListener('click', () => navigateProject(1));
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) initSwipe();
 
-    function navigateProject(delta) {
-      if (projectIds.length === 0) return;
-      const newIndex = (currentProjectIndex + delta + projectIds.length) % projectIds.length;
-      const newProjectId = projectIds[newIndex];
-      if (newProjectId) {
-        window.openProjectModal(newProjectId, false);
-      }
-    }
-
-    // Swipe gestures for mobile
-    if (isTouch) {
+    // Touch: swipe left for the next project, swipe right to close
+    function initSwipe() {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let dragging = false;
+      let horizontal = null; // undecided until the finger has moved a little
 
       modalContent.addEventListener('touchstart', (e) => {
         if (lightboxOpen) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchCurrentX = touchStartX;
-        isDragging = true;
-        isHorizontalSwipe = null;
+        startX = currentX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dragging = true;
+        horizontal = null;
       }, { passive: true });
 
       modalContent.addEventListener('touchmove', (e) => {
-        if (!isDragging || lightboxOpen) return;
-        touchCurrentX = e.touches[0].clientX;
-        const touchCurrentY = e.touches[0].clientY;
-        const deltaX = touchCurrentX - touchStartX;
-        const deltaY = touchCurrentY - touchStartY;
-
-        // Determine if horizontal or vertical swipe on first significant movement
-        if (isHorizontalSwipe === null && (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10)) {
-          isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY);
+        if (!dragging || lightboxOpen) return;
+        currentX = e.touches[0].clientX;
+        const dx = currentX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (horizontal === null && (Math.abs(dx) > SWIPE_LOCK_PX || Math.abs(dy) > SWIPE_LOCK_PX)) {
+          horizontal = Math.abs(dx) > Math.abs(dy);
         }
-
-        // Only handle horizontal swipes for navigation
-        if (isHorizontalSwipe && deltaX > 0) {
-          // Swiping right - show visual feedback
+        if (horizontal && dx > 0) { // follow the finger a little when swiping right
           modalContent.classList.add('dragging');
-          modalContent.style.transform = `translateX(${Math.min(deltaX * 0.3, 100)}px)`;
+          modalContent.style.transform = `translateX(${Math.min(dx * SWIPE_DRAG_RESISTANCE, SWIPE_MAX_DRAG_PX)}px)`;
         }
       }, { passive: true });
 
       modalContent.addEventListener('touchend', () => {
-        if (!isDragging || lightboxOpen) return;
-        const deltaX = touchCurrentX - touchStartX;
+        if (!dragging || lightboxOpen) return;
+        const dx = currentX - startX;
         modalContent.classList.remove('dragging');
         modalContent.style.transform = '';
-
-        // Swipe threshold
-        const threshold = 80;
-
-        if (isHorizontalSwipe) {
-          if (deltaX > threshold) {
-            // Swipe right - close modal or go to previous
-            closeModal();
-          } else if (deltaX < -threshold) {
-            // Swipe left - go to next project
-            navigateProject(1);
-          }
-        }
-
-        isDragging = false;
-        isHorizontalSwipe = null;
+        if (horizontal && dx > SWIPE_TRIGGER_PX) closeModal();
+        else if (horizontal && dx < -SWIPE_TRIGGER_PX) browse(1);
+        dragging = false;
+        horizontal = null;
       });
-
     }
   }
 
-  // Initialize modal immediately - the script runs after the HTML is parsed
+  // The script runs after the window's markup is parsed
   initModal();
 </script>
 

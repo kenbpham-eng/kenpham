@@ -60,11 +60,8 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
     <meta name="twitter:description" content="Portfolio of director Ken Pham. Work spanning narrative, documentary, commercial, and mixed media." />
     <meta name="twitter:image" content="https://www.kenpham.ca/images/og-kenpham.jpg" />
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
+    <!-- Self-hosted font (see main.css): preload the main file so text renders in Instrument Sans sooner -->
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles/home.css" />
     
     <script type="application/ld+json">
@@ -106,7 +103,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
               <picture>
                 <img class="static" src="/media/twih_poster-2.webp" alt="That Which Is Heard film poster, DOC NYC 2025 Official Selection" width="1007" height="1142" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
               </picture>
-              <video class="gif" muted playsinline preload="none" poster="/media/twih_poster-2.webp">
+              <video class="gif" muted playsinline preload="none" data-poster="/media/twih_poster-2.webp">
                 <source src="/media/twih_hover.mp4" type="video/mp4">
               </video>
             </div>
@@ -121,7 +118,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
                   <source srcset="/media/porschemacan_static.webp" type="image/webp" />
                   <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
                 </picture>
-                <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
+                <video class="gif" muted playsinline preload="none" data-poster="/media/porschemacan_static.webp">
                   <source src="/media/porschemacan_hover.mp4" type="video/mp4">
                 </video>
               </div>
@@ -133,7 +130,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
                   <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
                   <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
                 </picture>
-                <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
+                <video class="gif" muted playsinline preload="none" data-poster="/media/halfwaybroken_static.webp">
                   <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
                 </video>
               </div>
@@ -147,7 +144,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
                   <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
                   <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
                 </picture>
-                <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
+                <video class="gif" muted playsinline preload="none" data-poster="/media/porscheartcar26_static.webp">
                   <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
                 </video>
               </div>
@@ -159,7 +156,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
                   <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
                   <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
                 </picture>
-                <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
+                <video class="gif" muted playsinline preload="none" data-poster="/media/cayennetastedrive_static.webp">
                   <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
                 </video>
               </div>
@@ -178,7 +175,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
                     <source srcset={t.webp} type="image/webp" />
                     <img class="static" src={t.img} alt={t.alt} width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')" />
                   </picture>
-                  <video class="gif" muted playsinline preload="none" poster={t.poster || t.webp}>
+                  <video class="gif" muted playsinline preload="none" data-poster={t.poster || t.webp}>
                     <source src={t.video} type="video/mp4" />
                   </video>
                 </div>
@@ -202,90 +199,98 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
 
 
     <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        document.addEventListener('contextmenu', e => {
-          if (e.target.closest('.portfolio-grid')) e.preventDefault();
-        });
-        document.querySelectorAll('.portfolio-grid img, .portfolio-grid video').forEach(el => {
-          el.setAttribute('draggable','false');
-          el.setAttribute('oncontextmenu','return false');
-          if (el.tagName === 'VIDEO') {
-            el.setAttribute('controlslist','nodownload');
-            el.setAttribute('disablepictureinpicture','');
+      // Homepage grid: hover previews, sidebar <-> tile linking, and opening a project named in the URL
+      const PRELOAD_MARGIN = '300px 0px';   // start loading a tile's clip shortly before it scrolls into view
+      const SCROLL_TO_TILE_DELAY_MS = 150;  // pause on a list title this long before scrolling to its tile
+
+      const playPreview = (video) => video?.play().catch(() => {});
+      const resetPreview = (video) => { if (video) { video.pause(); video.currentTime = 0; } };
+
+      // Stills and clips can't be dragged out or right-click saved
+      function protectMedia(grid) {
+        document.addEventListener('contextmenu', (e) => { if (e.target.closest('.portfolio-grid')) e.preventDefault(); });
+        grid.querySelectorAll('img, video').forEach((media) => {
+          media.setAttribute('draggable', 'false');
+          if (media.tagName === 'VIDEO') {
+            media.setAttribute('controlslist', 'nodownload');
+            media.setAttribute('disablepictureinpicture', '');
           }
         });
-      });
-    </script>
+      }
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const isTouch = window.__isTouch;
-        const vids = document.querySelectorAll('.portfolio-grid video.gif');
-
-        // Touch devices have no hover preview, so skip loading the videos entirely
-        if (!isTouch) {
-          const io = new IntersectionObserver((entries) => {
-            entries.forEach(({ isIntersecting, target }) => {
-              if (!isIntersecting) return;
-              if (target.preload !== 'metadata') target.preload = 'metadata';
-              if (target.readyState < 2) target.load();
-            });
-          }, { rootMargin: '300px 0px' });
-
-          vids.forEach(v => {
-            v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
-            io.observe(v);
-            const tile = v.closest('.tile');
-            tile.addEventListener('mouseenter', () => v.play().catch(()=>{}));
-            tile.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+      // Desktop only: clips (and their posters) load as they near the screen and play while their tile is hovered
+      function initHoverPreviews(grid) {
+        const loader = new IntersectionObserver((entries) => {
+          entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            // The poster is set here, not in the markup: browsers fetch posters right away, which would
+            // download every tile's still on load and undo the stills' lazy loading
+            if (!target.poster) target.poster = target.dataset.poster;
+            if (target.preload !== 'metadata') target.preload = 'metadata';
+            if (target.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) target.load();
           });
-        }
+        }, { rootMargin: PRELOAD_MARGIN });
 
-      });
-    </script>
+        grid.querySelectorAll('video.gif').forEach((video) => {
+          video.muted = true;
+          video.defaultMuted = true;
+          video.setAttribute('muted', '');
+          video.setAttribute('playsinline', '');
+          loader.observe(video);
+          const tile = video.closest('.tile');
+          tile.addEventListener('mouseenter', () => playPreview(video));
+          tile.addEventListener('mouseleave', () => resetPreview(video));
+        });
+      }
 
-    <script>
-      // Sidebar: link list titles with their grid tiles; open a project named in the URL (#id)
-      document.addEventListener('DOMContentLoaded', () => {
-        const fromHash = decodeURIComponent(location.hash.slice(1));
-        if (fromHash && document.querySelector(`.tile[data-project-id="${CSS.escape(fromHash)}"]`)) {
-          const open = () => window.openProjectModal && window.openProjectModal(fromHash);
-          // the modal script may finish loading after this one
-          if (window.openProjectModal) open(); else window.addEventListener('load', open, { once: true });
-        }
-
-        const sidebar = document.querySelector('.site-sidebar');
-        const grid = document.querySelector('.portfolio-grid');
-        if (!sidebar || !grid || window.__isTouch) return;
-
-        // Pausing on a title brings its tile into view if it's off-screen. The short delay means
-        // sweeping the mouse across the list doesn't scroll; projects link to tiles by data-project-id.
-        const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        const offScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; };
+      // Hovering a sidebar title spotlights and plays its tile (scrolling to it after a short pause if
+      // it's off-screen); hovering a tile underlines its title. Linked by data-project-id
+      function initSidebarLinking(sidebar, grid) {
+        const scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const isOffScreen = (node) => { const r = node.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; };
         let scrollTimer;
 
-        sidebar.querySelectorAll('a[data-project-id]').forEach(link => {
+        sidebar.querySelectorAll('a[data-project-id]').forEach((link) => {
           const tile = grid.querySelector(`.tile[data-project-id="${link.dataset.projectId}"]`);
           if (!tile) return;
           const video = tile.querySelector('video.gif');
           link.addEventListener('mouseenter', () => {
             grid.classList.add('has-linked');
             tile.classList.add('is-linked');
-            if (video) video.play().catch(() => {});
+            playPreview(video);
             clearTimeout(scrollTimer);
             scrollTimer = setTimeout(() => {
-              if (offScreen(tile)) tile.scrollIntoView({ behavior: smooth, block: 'center' });
-            }, 150);
+              if (isOffScreen(tile)) tile.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
+            }, SCROLL_TO_TILE_DELAY_MS);
           });
           link.addEventListener('mouseleave', () => {
             clearTimeout(scrollTimer);
             grid.classList.remove('has-linked');
             tile.classList.remove('is-linked');
-            if (video) { video.pause(); video.currentTime = 0; }
+            resetPreview(video);
           });
           tile.addEventListener('mouseenter', () => link.classList.add('is-active'));
           tile.addEventListener('mouseleave', () => link.classList.remove('is-active'));
         });
+      }
+
+      // /#project-id opens that project (old project-page URLs redirect here)
+      function openProjectFromHash() {
+        const projectId = decodeURIComponent(location.hash.slice(1));
+        if (!projectId || !document.querySelector(`.tile[data-project-id="${CSS.escape(projectId)}"]`)) return;
+        const open = () => window.openProjectModal && window.openProjectModal(projectId);
+        if (window.openProjectModal) open(); else window.addEventListener('load', open, { once: true }); // the modal script may load later
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.querySelector('.portfolio-grid');
+        const sidebar = document.querySelector('.site-sidebar');
+        openProjectFromHash();
+        if (!grid) return;
+        protectMedia(grid);
+        if (window.__isTouch) return; // touch devices have no hover, so no previews or linking
+        initHoverPreviews(grid);
+        if (sidebar) initSidebarLinking(sidebar, grid);
       });
     </script>
 

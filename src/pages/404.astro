@@ -16,11 +16,8 @@ const title = "Ken Pham | Page Not Found";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Plausible Analytics (records 404s, which surfaces broken inbound links) -->
     <script defer data-domain="www.kenpham.ca" src="https://plausible.io/js/script.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
+    <!-- Self-hosted font (see main.css): preload the main file so text renders in Instrument Sans sooner -->
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
       .wrap { max-width:100%; margin:0 auto; padding:32px; }

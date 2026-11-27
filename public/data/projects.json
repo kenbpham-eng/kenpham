@@ -561,100 +561,6 @@
       ]
     },
     {
-      "id": "driveyourownpath",
-      "title": "Drive Your Own Path",
-      "year": "2024",
-      "category": "Commercial",
-      "metadata": "Branded Content",
-      "description": "Production Company: Steak+Sizzle Creative Works\n\nExecutive Producer: Bonar Bulger\nDirector/Producer: Ken Pham\nDirector of Photography: Chris Monteiro",
-      "images": [
-        {
-          "thumb": "/media/driveyourownpath_static.webp",
-          "full": "/media/driveyourownpath_static.jpg",
-          "alt": "Drive Your Own Path"
-        }
-      ],
-      "video": {
-        "src": "/media/driveyourownpath_hover.mp4",
-        "poster": "/media/driveyourownpath_static.jpg"
-      },
-      "gallery": {
-        "aspectRatio": 1.5,
-        "images": [
-          {
-            "thumb": "/portfolio/driveyourownpath/1.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0710_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/1.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0710_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0727_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0727_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/3.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0699_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/3.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0699_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/4.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0789_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/4.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0789_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/5.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0866_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/5.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0866_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/6.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0613_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/6.+2024-10-04_Policaro-SS-DYOP_Max-Domi_0613_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Max Domi"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1242_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1242_Final.jpg.webp",
-            "alt": "Drive Your Own Path - William Nylander"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1444_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1444_Final.jpg.webp",
-            "alt": "Drive Your Own Path - William Nylander"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1532_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1532_Final.jpg.webp",
-            "alt": "Drive Your Own Path - William Nylander"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1597_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_William-Nylander_1597_Final.jpg.webp",
-            "alt": "Drive Your Own Path - William Nylander"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0273_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0273_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Sebastian Giovinco"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0440_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0440_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Sebastian Giovinco"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0454+1_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0454+1_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Sebastian Giovinco"
-          },
-          {
-            "thumb": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0526_Final.jpg.webp",
-            "full": "/portfolio/driveyourownpath/2024-10-04_Policaro-SS-DYOP_Sebastian-Giovinco_0526_Final.jpg.webp",
-            "alt": "Drive Your Own Path - Sebastian Giovinco"
-          }
-        ]
-      }
-    },
-    {
       "id": "canadiantire",
       "title": "Canadian Tire Motomaster Winter Edge II",
       "year": "2023",
@@ -845,137 +751,6 @@
       }
     },
     {
-      "id": "volvoawareness",
-      "title": "Volvo Awareness Campaign",
-      "year": "2023",
-      "category": "Branded Content",
-      "metadata": "Branded Content · 3 spots",
-      "description": "Production Company: Steak+Sizzle Creative Works\n\nExecutive Producer: Bonar Bulger\nDirector/Producer: Ken Pham",
-      "images": [
-        {
-          "thumb": "/media/volvoawareness_static.webp",
-          "full": "/media/volvoawareness_static.jpg",
-          "alt": "Volvo Awareness"
-        }
-      ],
-      "video": {
-        "src": "/media/volvoawareness_hover.mp4",
-        "poster": "/media/volvoawareness_static.jpg"
-      },
-      "vimeoEmbeds": [
-        {
-          "src": "https://player.vimeo.com/video/1073057041?h=d1c8724a8c&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Neil x Volvo",
-          "aspectRatio": "9/16"
-        },
-        {
-          "src": "https://player.vimeo.com/video/1073057034?h=1b5ad3fdcc&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Joe Martz x Volvo",
-          "aspectRatio": "9/16"
-        },
-        {
-          "src": "https://player.vimeo.com/video/1073057028?h=6ec435886b&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Lucas Scarfone x Volvo",
-          "aspectRatio": "9/16"
-        }
-      ],
-      "gallery": {
-        "title": "Stills",
-        "aspectRatio": "16 / 9",
-        "images": [
-          {
-            "thumb": "/portfolio/volvoawareness/A66I1876.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I1876.JPG.webp",
-            "alt": "Volvo Awareness Still 1"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I1879.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I1879.JPG.webp",
-            "alt": "Volvo Awareness Still 2"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2039.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2039.JPG.webp",
-            "alt": "Volvo Awareness Still 3"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2053.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2053.JPG.webp",
-            "alt": "Volvo Awareness Still 4"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2067.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2067.JPG.webp",
-            "alt": "Volvo Awareness Still 5"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2129.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2129.JPG.webp",
-            "alt": "Volvo Awareness Still 6"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2154.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2154.JPG.webp",
-            "alt": "Volvo Awareness Still 7"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/A66I2168.JPG.webp",
-            "full": "/portfolio/volvoawareness/A66I2168.JPG.webp",
-            "alt": "Volvo Awareness Still 8"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-engineering-02.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-engineering-02.jpg.webp",
-            "alt": "Volvo Awareness Still 9"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-engineering-04.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-engineering-04.jpg.webp",
-            "alt": "Volvo Awareness Still 10"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-seagram-15.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-seagram-15.jpg.webp",
-            "alt": "Volvo Awareness Still 11"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-volvo-charles-st-08.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-volvo-charles-st-08.jpg.webp",
-            "alt": "Volvo Awareness Still 12"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-volvo-concrete-02.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-volvo-concrete-02.jpg.webp",
-            "alt": "Volvo Awareness Still 13"
-          },
-          {
-            "thumb": "/portfolio/volvoawareness/martz-volvo-details-03.jpg.webp",
-            "full": "/portfolio/volvoawareness/martz-volvo-details-03.jpg.webp",
-            "alt": "Volvo Awareness Still 14"
-          }
-        ]
-      }
-    },
-    {
-      "id": "teachplay",
-      "title": "Teach, Play",
-      "year": "2023",
-      "category": "Documentary",
-      "metadata": "Documentary · 8 min",
-      "description": "Production Company: StudioAM\n\nExecutive Producer: Chris Penrose & LayUp Basketball\nDirector: Ken Pham & Neil Anthony Watson\nEditor: Ian Simon",
-      "images": [
-        {
-          "thumb": "/media/teachplay_static.webp",
-          "full": "/media/teachplay_static.jpg",
-          "alt": "Teach, Play"
-        }
-      ],
-      "video": {
-        "src": "/media/teachplay_hover.mp4",
-        "poster": "/media/teachplay_static.jpg"
-      }
-    },
-    {
       "id": "vinfast",
       "title": "VinFast Boundless Together",
       "year": "2022",
@@ -1155,6 +930,12 @@
         {
           "title": "BROADWAY WORLD - THEATRE-INSPIRED DOCUMENTARY THAT WHICH IS HEARD TO PREMIERE AT DOC NYC",
           "url": "https://www.broadwayworld.com/bwwtv/article/Theatre-Inspired-Documentary-THAT-WHICH-IS-HEARD-to-Premiere-at-DOC-NYC-20251027"
+        }
+      ],
+      "laurels": [
+        {
+          "src": "/portfolio/thatwhichisheard/DOCNYC25_Laurels_OfficialSelection_White.png",
+          "alt": "DOC NYC 2025 Official Selection"
         }
       ]
     },
@@ -1474,7 +1255,7 @@
       "laurels": [
         {
           "src": "/portfolio/halfwaybroken/cropped-1.-TIMVF-logo-PNG.png",
-          "alt": "TIMVF"
+          "alt": "Toronto International Music Video Festival"
         }
       ],
       "gallery": {
