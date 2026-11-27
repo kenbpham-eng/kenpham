@@ -1023,7 +1023,6 @@
       // Keyboard and screen-reader users start inside the dialog; the page behind can't be tabbed into
       document.querySelectorAll('.wrap, .site-sidebar').forEach((node) => { node.inert = true; });
       modalContent.focus({ preventScroll: true }); // the dialog itself, so no outline flashes on the close button
-      if (window.plausible) window.plausible('Project Open', { props: { project: project.title } });
       requestAnimationFrame(() => { modalContent.scrollTop = 0; }); // and again once it's on screen
     }
 
