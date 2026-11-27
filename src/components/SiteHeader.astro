@@ -1,71 +1,35 @@
 ---
-// Shared site header component
-// Updated: November 27, 2025
+import ProjectList from "./ProjectList.astro";
+// Phone/tablet header (below 1024px; desktop uses SiteSidebar). The ☰ opens one panel
+// holding the page links and the project list.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pages = [
+  { href: '/', label: 'Portfolio' },
+  { href: '/about', label: 'About' },
+  { href: '/press', label: 'Press' },
+  { href: '/contact', label: 'Contact' },
+];
 ---
 <header class="site-header">
-  <button class="menu-toggle" aria-label="Toggle menu">
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
     <span></span>
     <span></span>
     <span></span>
   </button>
-  <nav class="main-nav">
-    <button class="menu-close" aria-label="Close menu">
-      <span>X</span>
-    </button>
-    <div class="drawer-spacer top" aria-hidden="true"></div>
-    <a href="/"><span class="underline"></span>PORTFOLIO</a>
-    <a href="/about"><span class="underline"></span>ABOUT</a>
-    <a href="/contact"><span class="underline"></span>CONTACT</a>
-    <div class="drawer-spacer bottom" aria-hidden="true"></div>
-    <!-- Removed duplicate theme toggle -->
-  </nav>
   <div class="projects-overlay"></div>
-  <nav class="projects-nav">
-    <button class="projects-close" aria-label="Close projects menu">
+  <nav class="projects-nav" aria-label="Menu">
+    <button class="projects-close" aria-label="Close menu">
       <span>×</span>
     </button>
     <div class="drawer-spacer top" aria-hidden="true"></div>
     <div class="projects-content">
       <div class="drawer-spacer content-top" aria-hidden="true"></div>
-      <div class="projects-section">
-        <h3>SHORT FILMS - NARRATIVE</h3>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('hitandrun'); document.querySelector('.projects-close').click();" data-video="hitandrun_hover.mp4" data-overlay="CURRENTLY IN POST PRODUCTION">Hit And Run <span class="status">(Post-Production)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('thehallpass'); document.querySelector('.projects-close').click();" data-video="hallpass_hover.mp4">The Hall Pass <span class="status">(2024)</span></a>
-      </div>
-      <div class="projects-section">
-        <h3>SHORT FILMS - DOCUMENTARY</h3>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('thatwhichisheard'); document.querySelector('.projects-close').click();" data-video="twih_hover.mp4">That Which Is Heard <span class="status">(2025)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('teachplay'); document.querySelector('.projects-close').click();" data-video="teachplay_hover.mp4">Teach, Play <span class="status">(2023)</span></a>
-      </div>
-      <div class="projects-section">
-        <h3>MUSIC VIDEOS</h3>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('halfwaybroken'); document.querySelector('.projects-close').click();" data-video="halfwaybroken_hover.mp4">Halfway Broken by Luna Elle <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('offonanisland'); document.querySelector('.projects-close').click();" data-video="offonanisland_hover.mp4">Off On An Island by Cooper <span class="status">(2023)</span></a>
-      </div>
-      <div class="projects-section">
-        <h3>COMMERCIAL</h3>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('porschemacan'); document.querySelector('.projects-close').click();" data-video="porschemacan_hover.mp4">Porsche Macan Family Campaign <span class="status">(2026)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('couchetard'); document.querySelector('.projects-close').click();" data-video="couchetard_hover.mp4">Couche-Tard <span class="status">(2026)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('toyotarav42026'); document.querySelector('.projects-close').click();" data-video="toyotarav42026_hover.mp4">Toyota RAV4 2026 Launch <span class="status">(2026)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('volkswagen-walkaround'); document.querySelector('.projects-close').click();" data-video="volkswagen-walkaround_hover.mp4">Get To Know Your Volkswagen Series <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('michelinguide-gailsimmons'); document.querySelector('.projects-close').click();" data-video="michelinguide-gailsimmons_hover.mp4">Michelin Guide x Gail Simmons <span class="status">(2025)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('bmwm4gt4'); document.querySelector('.projects-close').click();" data-video="bmwm4gt4_hover.mp4">BMW M4 GT4 <span class="status">(2025)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('porschexpuma'); document.querySelector('.projects-close').click();" data-video="porschexpuma_hover.mp4">Porsche x PUMA 911 Turbo 50Y Sneaker <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('cayenne2024'); document.querySelector('.projects-close').click();" data-video="cayenne2024_hover.mp4">Porsche Cayenne Campaign <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('cayennetastedrive'); document.querySelector('.projects-close').click();" data-video="cayennetastedrive_hover.mp4">Porsche Cayenne Taste Drive <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('driveyourownpath'); document.querySelector('.projects-close').click();" data-video="driveyourownpath_hover.mp4">Drive Your Own Path <span class="status">(2024)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('canadiantire'); document.querySelector('.projects-close').click();" data-video="canadiantire-wintertire_hover.mp4">Canadian Tire Motomaster Winter Edge II <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('pckw'); document.querySelector('.projects-close').click();" data-video="pckw_hover.mp4">Porsche PCKW Opening <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('pecdakar'); document.querySelector('.projects-close').click();" data-video="pecdakar_hover.mp4">PEC Porsche 911 Dakar <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('myporscheapp'); document.querySelector('.projects-close').click();" data-video="myporscheapp_hover.mp4">My Porsche App <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('pcv'); document.querySelector('.projects-close').click();" data-video="pcv_hover.mp4">Porsche Taycan EV Roadtrip <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('volvoawareness'); document.querySelector('.projects-close').click();" data-video="volvoawareness_hover.mp4">Volvo Awareness Campaign <span class="status">(2023)</span></a>
-        <a href="#" onclick="event.preventDefault(); openProjectModal('vinfast'); document.querySelector('.projects-close').click();" data-video="vinfast_hover.mp4">VinFast Boundless Together <span class="status">(2022)</span></a>
-      </div>
-      <div class="projects-section">
-        <h3>LINKS</h3>
-        <a href="https://www.imdb.com/name/nm7730137/" target="_blank" rel="noopener noreferrer">IMDB</a>
-      </div>
+      <nav class="drawer-pages" aria-label="Pages">
+        {pages.map((pg) => (
+          <a href={pg.href} class={path === pg.href ? 'active' : undefined} aria-current={path === pg.href ? 'page' : undefined}>{pg.label}</a>
+        ))}
+      </nav>
+      <ProjectList variant="drawer" />
       <div id="project-video-preview" style="display:none;position:fixed;top:0;right:0;height:100vh;z-index:9999;justify-content:center;align-items:center;background:transparent;pointer-events:none;transition:opacity 0.2s;">
         <div id="project-video-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);"></div>
         <div id="project-video-inner" style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;">
@@ -100,11 +64,6 @@
         </div>
       </div>
     </div>
-    <div class="projects-toggle-row">
-      <button class="projects-toggle" aria-label="Toggle projects menu">
-        <span class="plus-sign">+</span> VIEW PROJECT LIST
-      </button>
-    </div>
   </div>
 </header>
 
@@ -116,11 +75,11 @@
     position: sticky;
     top: 0;
     z-index: 99;
-    background: var(--bg-color, #000000);
+    background: var(--paper);
     transition: opacity 0.3s ease;
   }
   .menu-toggle {
-    display: none;
+    display: block;
     position: absolute;
     top: 32px;
     right: 0;
@@ -131,7 +90,7 @@
     z-index: 100;
   }
   .menu-toggle:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--ink);
     outline-offset: 4px;
     border-radius: 0;
   }
@@ -139,7 +98,7 @@
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--paper-white);
+    background: var(--ink);
     margin: 5px 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
     transform-origin: center;
@@ -153,106 +112,24 @@
   .menu-toggle.active span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
   }
-  .menu-close {
-    display: none;
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    color: #ffffff;
-    font-size: 32px;
-    line-height: 1;
-    transition: color 0.2s ease;
-    z-index: 102;
-  }
-  .menu-close:hover {
-    color: #ccc;
-  }
-  .menu-close:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-    border-radius: 0;
-  }
-  .main-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: 0;
-    display: flex;
-    gap: 32px;
-    align-items: center;
-    z-index: 100;
-  }
-  .main-nav a {
-    color: var(--soft-shadow-grey);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    transition: color 0.2s ease;
-    text-transform: lowercase;
-    position: relative;
-  }
-  .main-nav a::before,
-  .main-nav a .underline {
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--paper-white);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s ease;
-  }
-  .main-nav a:hover,
-  .main-nav a:focus-visible {
-    color: var(--paper-white);
-    outline: none;
-  }
-  .main-nav a:hover .underline,
-  .main-nav a:focus-visible .underline {
-    transform: scaleX(1);
-  }
-  .main-nav a:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-    border-radius: 0;
-  }
-  .main-nav a.active {
-    color: var(--paper-white);
-  }
-  .main-nav a.active .underline {
-    transform: scaleX(1);
-  }
-  
-  @media (max-width: 768px) {
-    .main-nav a {
-      color: #fff;
-    }
-  }
   .site-header h1 {
     margin: 0;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: var(--body-text);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
     font-family: var(--font-name);
-    font-size: 38px;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 11;
+    font-size: 32px;
+    line-height: 1;
     text-transform: uppercase;
   }
   .site-header h1 a {
-    color: var(--body-text);
+    color: var(--ink);
     text-decoration: none;
     transition: opacity 0.2s ease;
   }
   .site-header h1 a:hover { opacity: 0.7; }
   .site-header h1 a:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--ink);
     outline-offset: 4px;
     border-radius: 0;
   }
@@ -260,24 +137,20 @@
   .header-row { display: flex; flex-direction: row; align-items: center; width: 100%; gap: 32px; }
   .name-section { display: flex; flex-direction: column; }
   .social-section { display: flex; align-items: center; }
-  .projects-toggle-row { display: flex; width: 100%; margin-top: 8px; justify-content: flex-start; }
-  .projects-toggle { margin-left: 0; }
   .name-section { display: flex; flex-direction: column; }
   .name-section h1 { margin: 0; }
-  .name-section h2 { margin: 8px 0 0 0; font-weight: 400; letter-spacing: 0.3px; color: var(--body-text); font-family: var(--font-heading); font-size: 15px; }
+  .name-section h2 { margin: 8px 0 0 0; font-weight: 400; letter-spacing: 0.3px; color: var(--ink); font-family: var(--font-heading); font-size: 15px; }
   .social-section { }
   .social-icons { display: flex; gap: 24px; align-items: flex-start; }
-  .social-icons a, .social-icons svg { color: var(--soft-shadow-grey); }
-  .social-icons a:hover, .social-icons a:focus { color: var(--paper-white); outline:none; filter: drop-shadow(0 0 2px #fff2); }
-  .social-icons a:hover svg, .social-icons a:focus svg { color: var(--paper-white); }
+  .social-icons a, .social-icons svg { color: var(--ink-muted); }
+  .social-icons a:hover, .social-icons a:focus { color: var(--ink); outline:none; }
+  .social-icons a:hover svg, .social-icons a:focus svg { color: var(--ink); }
   .social-icons a:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--ink);
     outline-offset: 4px;
     border-radius: 0;
   }
   .social-icons svg { width: 20px; height: 20px; }
-
-
 
   :global(h1), :global(h2), :global(h3), :global(h4), :global(h5), :global(h6) {
     font-family: var(--font-heading);
@@ -303,12 +176,11 @@
   }
   @media (min-width: 75em) {
     :global(h1) { font-size: 3.125rem; }
-    :global(h1.h1-display) { font-size: 4.75rem; line-height: 1.05; }
     :global(h2) { font-size: 2.85714rem; }
   }
 
   @media (max-width: 768px) {
-    .site-header { text-align: center; padding: 24px 16px; margin-bottom: 32px; }
+    .site-header { text-align: center; padding: 24px 0; margin-bottom: 32px; } /* name lines up with the page content */
     .site-header h1 { font-size: 24px; margin: 0; text-align: left; }
     .site-header h2 { font-size: 15px; margin: 4px 0 0 0; text-align: left; }
     .header-content { 
@@ -329,87 +201,6 @@
     }
     .social-icons { gap: 16px; }
     .menu-toggle { display: block; }
-    .menu-close { display: block; }
-    .main-nav { 
-      position: fixed; 
-      top: 0; 
-      right: -100%; 
-      width: 70%; 
-      height: 100vh; 
-      background: var(--carbon-black); 
-      backdrop-filter: none;
-      flex-direction: column; 
-      justify-content: flex-start; 
-      align-items: center; 
-      gap: 40px; 
-      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-      z-index: 101;
-      box-shadow: -4px 0 24px rgba(47, 47, 50, 0.2);
-      transform: none;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .main-nav.active { right: 0; }
-    .main-nav a { 
-      font-size: 20px;
-      opacity: 0;
-      transform: translateX(20px);
-      transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
-      color: #ffffff;
-    }
-    .main-nav.active a { 
-      opacity: 1; 
-      transform: translateX(0);
-    }
-    .main-nav.active a:nth-child(1) { transition-delay: 0.1s; }
-    .main-nav.active a:nth-child(2) { transition-delay: 0.15s; }
-    .main-nav.active a:nth-child(3) { transition-delay: 0.2s; }
-    .main-nav.active a:nth-child(4) { transition-delay: 0.25s; }
-  }
-
-  /* Projects Drawer Styles */
-  .projects-toggle {
-    background: none;
-    border: none;
-    color: var(--soft-shadow-grey);
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    padding: 0;
-    text-transform: uppercase;
-    transition: color 0.2s ease;
-    display: block;
-    position: relative;
-  }
-
-  .projects-toggle::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--paper-white);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s ease;
-  }
-
-  .projects-toggle:hover,
-  .projects-toggle:focus-visible {
-    color: var(--paper-white);
-    outline: none;
-  }
-
-  .projects-toggle:hover::after,
-  .projects-toggle:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  .projects-toggle .plus-sign {
-    font-size: inherit;
-    font-weight: inherit;
   }
 
   .projects-nav {
@@ -419,7 +210,7 @@
     width: 85%;
     max-width: 600px;
     height: 100vh;
-    background: var(--paper-white);
+    background: var(--paper);
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
@@ -491,57 +282,6 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .projects-section {
-    margin-bottom: 32px;
-  }
-
-  .projects-section h3 {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--gunmetal);
-    margin: 0 0 12px 0;
-    text-align: left;
-  }
-
-  .projects-section a {
-    display: block;
-    color: var(--gunmetal);
-    text-decoration: none;
-    font-size: 12px;
-    line-height: 1.4;
-    transition: opacity 0.2s ease;
-    margin-bottom: 3px;
-    text-align: left;
-  }
-
-  .projects-section a:hover {
-    opacity: 0.6;
-    text-decoration: underline;
-  }
-
-  .projects-section a .status {
-    opacity: 0.6;
-    font-size: 12px;
-  }
-
-
-
-
-
-
-  @media (max-width: 768px) {
-    .projects-toggle {
-      /* No override: always visible, consistent style */
-    }
-
-    .projects-toggle:hover,
-    .projects-toggle:focus-visible {
-      color: #555555;
-    }
-  }
   #project-video-preview {
     display: flex;
     opacity: 1;
@@ -597,86 +337,32 @@
     pointer-events: none;
   }
 
+  /* Page links at the top of the ☰ panel */
+  .drawer-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left; /* the mobile header centres text; the menu reads as a left-aligned list */
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+  .drawer-pages a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .drawer-pages a.active { text-decoration: underline; text-underline-offset: 4px; }
+  .drawer-pages a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 
 <script is:inline>
-  // Mobile menu toggle (scoped to this component)
-  (function(){
-    const root = document.currentScript?.closest('.site-header') || document.querySelector('.site-header');
-    if (!root) return;
-    const menuToggle = root.querySelector('.menu-toggle');
-    const menuClose = root.querySelector('.menu-close');
-    const nav = root.querySelector('.main-nav');
-    if (menuToggle && nav) {
-      menuToggle.addEventListener('click', (e) => {
-        // Prevent any other click listeners on this element from running (avoids double-toggles if a page script also binds)
-        if (e && typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-        nav.classList.toggle('active');
-        menuToggle.classList.toggle('active');
-      });
-      if (menuClose) {
-        menuClose.addEventListener('click', () => {
-          nav.classList.remove('active');
-          menuToggle.classList.remove('active');
-        });
-      }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('active')) {
-          nav.classList.remove('active');
-          menuToggle.classList.remove('active');
-        }
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.site-header')) {
-          nav.classList.remove('active');
-          menuToggle.classList.remove('active');
-        }
-      });
-      nav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          nav.classList.remove('active');
-          menuToggle.classList.remove('active');
-        });
-      });
-    }
-  })();
-
-  // Highlight active navigation link
-  (function() {
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.main-nav a');
-
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      // Portfolio link: active on homepage (with no hash or with hash)
-      if (href === '/' && currentPath === '/') {
-        link.classList.add('active');
-      }
-    });
-
-    // Update active state based on which section is visible (homepage only)
-    if (currentPath === '/') {
-      window.addEventListener('sectionchange', (e) => {
-        const sectionId = e.detail;
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          const href = link.getAttribute('href');
-          if (sectionId === null && href === '/') {
-            link.classList.add('active');
-          } else if (href === '/#' + sectionId) {
-            link.classList.add('active');
-          }
-        });
-      });
-    }
-  })();
 
   // Projects drawer toggle
   (function(){
     const root = document.currentScript?.closest('.site-header') || document.querySelector('.site-header');
     if (!root) return;
-    const projectsToggle = root.querySelector('.projects-toggle');
-    const projectsToggleSubtitle = root.querySelector('.projects-toggle-subtitle');
+    const menuToggle = root.querySelector('.menu-toggle');
     const projectsClose = root.querySelector('.projects-close');
     const projectsNav = root.querySelector('.projects-nav');
     const projectsOverlay = root.querySelector('.projects-overlay');
@@ -684,17 +370,18 @@
     function openProjectsDrawer() {
       projectsNav.classList.add('active');
       if (projectsOverlay) projectsOverlay.classList.add('active');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
     }
     function closeProjectsDrawer() {
       projectsNav.classList.remove('active');
       if (projectsOverlay) projectsOverlay.classList.remove('active');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
     }
 
-    if (projectsToggle && projectsNav) {
-      projectsToggle.addEventListener('click', openProjectsDrawer);
-    }
-    if (projectsToggleSubtitle && projectsNav) {
-      projectsToggleSubtitle.addEventListener('click', openProjectsDrawer);
+    if (menuToggle && projectsNav) {
+      menuToggle.addEventListener('click', () => {
+        projectsNav.classList.contains('active') ? closeProjectsDrawer() : openProjectsDrawer();
+      });
     }
     if (projectsClose && projectsNav) {
       projectsClose.addEventListener('click', closeProjectsDrawer);

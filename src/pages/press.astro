@@ -1,0 +1,123 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteSidebar from "../components/SiteSidebar.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+const title = "Ken Pham | Press";
+const description = "Press and awards for director Ken Pham: DOC NYC, Variety, Reelworld and the Canadian Marketing Awards.";
+
+const press = [
+  { source: "Variety", title: "DOC NYC Unveils 16th Annual Film Lineup (Exclusive)", url: "https://variety.com/2025/film/news/doc-nyc-film-lineup-1236541355/" },
+  { source: "Reelworld", title: "Directors Immersion Program in Partnership with NBCUniversal", url: "https://www.reelworld.ca/reelworld-directors-immersion-program" },
+  { source: "Canadian Marketing Awards", title: "2025 Gold for Engagement, Porsche Cayenne Taste Drive", url: "https://thecma.ca/awards/2025-winner" },
+  { source: "Canadian Marketing Awards", title: "2025 Gold for Customer Experience & Shopper Marketing, Porsche Cayenne Taste Drive", url: "https://thecma.ca/awards/2025-winner" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://www.kenpham.ca/press" />
+    <!-- Plausible Analytics -->
+    <script defer data-domain="www.kenpham.ca" src="https://plausible.io/js/script.js"></script>
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="Ken Pham" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://www.kenpham.ca/press" />
+    <meta property="og:image" content="https://www.kenpham.ca/images/about-kenpham.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://www.kenpham.ca/images/about-kenpham.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
+
+    <style>
+      .wrap { max-width: 100%; margin: 0 auto; padding: 32px; }
+
+      @media (max-width: 768px) {
+        .wrap { padding: 24px; }
+      }
+
+      .press-content {
+        margin-top: 48px;
+        max-width: 640px;
+      }
+
+      .press-content h2 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin: 0 0 20px 0;
+        color: var(--ink);
+      }
+
+      .press-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .press-list a {
+        color: var(--ink-muted);
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.6;
+        transition: color 0.2s ease;
+      }
+
+      .press-list a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .press-list a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .press-source {
+        color: var(--ink);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="has-sidebar">
+    <SiteSidebar />
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <div class="wrap">
+      <SiteHeader />
+
+      <main id="main-content" class="press-content">
+        <h2>Press</h2>
+        <ul class="press-list">
+          {press.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                <span class="press-source">{item.source}</span>{' '}{item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </main>
+
+      <SiteFooter />
+    </div>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteSidebar from "../components/SiteSidebar.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 const title = "Ken Pham | Contact";
 ---
@@ -9,7 +10,7 @@ const title = "Ken Pham | Contact";
       <link rel="stylesheet" href="/styles/main.css" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content="Contact Ken Pham for narrative, documentary, and commercial directing." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -30,11 +31,12 @@ const title = "Ken Pham | Contact";
     <meta name="twitter:image" content="https://www.kenpham.ca/images/about-kenpham.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
 
     <style>
-      /* ...existing code... */
       .wrap { max-width:100%; margin:0 auto; padding:32px; }
       
       @media (max-width: 768px) {
@@ -43,92 +45,45 @@ const title = "Ken Pham | Contact";
 
       .contact-content {
         margin-top: 48px;
-      }
-
-      .contact-grid {
         max-width: 640px;
       }
 
-      .contact-info h3 {
-        font-size: 14px;
+      .contact-section + .contact-section { margin-top: 40px; }
+
+      .contact-section h2 {
+        font-size: 13px;
         font-weight: 700;
-        margin: 0 0 20px 0;
         letter-spacing: 1.5px;
         text-transform: uppercase;
+        margin: 0 0 12px 0;
+        color: var(--ink);
       }
 
-      .contact-info .contact-section + .contact-card + .contact-section h3 {
-        margin-top: 48px;
-      }
-
-      .contact-card {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-      }
-
-      .contact-card h4 {
-        font-size: 14px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-color);
-        margin: 0;
-      }
-
-      .contact-card h4:not(:first-child) {
-        margin-top: 10px;
-      }
-
-      .contact-card p {
+      .contact-section p {
         margin: 0;
         font-size: 15px;
-        line-height: 1.5;
-        color: var(--text-color);
+        line-height: 1.7;
+        color: var(--ink);
       }
 
-      .contact-card a {
-        color: var(--text-color);
+      .contact-section .agent { margin-top: 20px; }
+
+      .contact-section a {
+        color: var(--ink);
         text-decoration: none;
         transition: opacity 0.2s ease;
       }
 
-      .contact-card a:hover {
+      .contact-section a:hover {
         opacity: 0.7;
         text-decoration: underline;
       }
 
-      .contact-card a:focus-visible {
-        outline: 2px solid #fff;
+      .contact-section a:focus-visible {
+        outline: 2px solid var(--ink);
         outline-offset: 2px;
-        border-radius: 0;
-        text-decoration: underline;
       }
 
-      .skip-link {
-        position: absolute;
-        left: -999px;
-        top: auto;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-      }
-      .skip-link:focus {
-        position: fixed;
-        left: 16px;
-        top: 16px;
-        width: auto;
-        height: auto;
-        padding: 10px 14px;
-        background: #fff;
-        color: #000;
-        border-radius: 0;
-        z-index: 100;
-        text-decoration: none;
-        border: 1px solid #0002;
-        box-shadow: 0 2px 8px #0006;
-      }
-      
       /* View Transitions API */
       @view-transition {
         navigation: auto;
@@ -140,7 +95,7 @@ const title = "Ken Pham | Contact";
       
       ::view-transition-new(root) {
         animation: fadeIn 0.3s ease;
-        background: var(--bg-color, #000000);
+        background: var(--paper);
       }
       
       @keyframes fadeOut {
@@ -153,50 +108,37 @@ const title = "Ken Pham | Contact";
       }
     </style>
   </head>
-  <body>
+  <body class="has-sidebar">
+    <SiteSidebar />
     <a href="#main-content" class="skip-link">Skip to content</a>
     <div class="wrap">
       <SiteHeader />
 
       <main id="main-content" class="contact-content">
-        <div class="contact-grid">
-          <aside class="contact-info" aria-labelledby="direct-contact-heading">
-            <div class="contact-section">
-              <h3 id="direct-contact-heading">DIRECT CONTACT</h3>
-            </div>
-            <div class="contact-card">
-              <p><a href="mailto:kenbpham@icloud.com">kenbpham@icloud.com</a></p>
-            </div>
+        <section class="contact-section" aria-labelledby="direct-heading">
+          <h2 id="direct-heading">Direct contact</h2>
+          <p><a href="mailto:kenbpham@icloud.com">kenbpham@icloud.com</a></p>
+        </section>
 
-            <div class="contact-section">
-              <h3 id="representation-heading">ON-CAMERA REPRESENTATION</h3>
-            </div>
-            <div class="contact-card">
-              <h4>DANCE & CHOREOGRAPHY AGENT - TALENT</h4>
-              <p>da Costa Talent Agency</p>
-              <p>Peter da Costa</p>
-              <p><a href="mailto:peter@dacostatalent.com">peter@dacostatalent.com</a></p>
+        <section class="contact-section" aria-labelledby="commercial-heading">
+          <h2 id="commercial-heading">Commercial production</h2>
+          <p><a href="mailto:kpham@steakandsizzle.com">kpham@steakandsizzle.com</a></p>
+        </section>
 
-              <h4>TV & FILM AGENT - TALENT</h4>
-              <p>da Costa Talent Agency</p>
-              <p>Frank da Costa</p>
-              <p><a href="mailto:frank@dacostatalent.com">frank@dacostatalent.com</a></p>
-            </div>
-          </aside>
-
-        </div>
+        <section class="contact-section" aria-labelledby="representation-heading">
+          <h2 id="representation-heading">Representation</h2>
+          <p><a href="https://dacostatalent.com/" target="_blank" rel="noopener noreferrer">da Costa Talent Agency</a></p>
+          <p class="agent">Frank da Costa<br />On-Camera TV &amp; Film<br /><a href="mailto:frank@dacostatalent.com">frank@dacostatalent.com</a></p>
+          <p class="agent">Peter da Costa<br />Dance &amp; Choreography<br /><a href="mailto:peter@dacostatalent.com">peter@dacostatalent.com</a></p>
+        </section>
       </main>
       
       <SiteFooter />
     </div>
 
-    <button id="backToTop" aria-label="Back to top" tabindex="0" style="display:none;position:fixed;bottom:32px;right:32px;z-index:200;background:#000000cc;color:#fff;border:none;border-radius:0;width:48px;height:48px;box-shadow:0 2px 12px #0007;cursor:pointer;transition:opacity 0.2s;outline:none;font-size:24px;align-items:center;justify-content:center;">
+    <button id="backToTop" aria-label="Back to top" tabindex="0">
       ↑
     </button>
-    <style>
-      #backToTop:focus { outline: 2px solid #fff; }
-      #backToTop[hidden] { display: none !important; }
-    </style>
     <script type="module">
       import { initBackToTop } from '/scripts/shared.js';
       initBackToTop();

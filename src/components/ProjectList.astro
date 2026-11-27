@@ -1,0 +1,121 @@
+---
+// The project list, written once. SiteHeader renders it as the slide-out drawer (phones/tablets);
+// SiteSidebar renders it on desktop. Links point to /#id: the homepage opens that project's modal,
+// and on other pages (no modal) the link takes you to the homepage, which opens it from the hash.
+interface Props {
+  variant: 'drawer' | 'sidebar';
+}
+const { variant } = Astro.props;
+const isDrawer = variant === 'drawer';
+
+const sections = [
+  {
+    heading: "NARRATIVE",
+    items: [
+      { id: "thehallpass", title: "The Hall Pass", year: "2024", video: "hallpass_hover.mp4" },
+    ],
+  },
+  {
+    heading: "DOCUMENTARY",
+    items: [
+      { id: "thatwhichisheard", title: "That Which Is Heard", year: "2025", video: "twih_hover.mp4" },
+    ],
+  },
+  {
+    heading: "COMMERCIAL",
+    items: [
+      { id: "porschemacan", title: "Porsche Macan Family Campaign", year: "2026", video: "porschemacan_hover.mp4" },
+      { id: "porscheartcar26", title: "Porsche Art Car x MEDẼIO", year: "2026", video: "porscheartcar26_hover.mp4" },
+      { id: "couchetard", title: "Couche-Tard", year: "2026", video: "couchetard_hover.mp4" },
+      { id: "toyotarav42026", title: "Toyota RAV4 2026 Launch", year: "2026", video: "toyotarav42026_hover.mp4" },
+      { id: "volkswagen-walkaround", title: "Get To Know Your Volkswagen Series", year: "2024", video: "volkswagen-walkaround_hover.mp4" },
+      { id: "michelinguide-gailsimmons", title: "Michelin Guide x Gail Simmons", year: "2025", video: "michelinguide-gailsimmons_hover.mp4" },
+      { id: "bmwm4gt4", title: "BMW M4 GT4", year: "2025", video: "bmwm4gt4_hover.mp4" },
+      { id: "porschexpuma", title: "Porsche x PUMA 911 Turbo 50Y Sneaker", year: "2024", video: "porschexpuma_hover.mp4" },
+      { id: "cayenne2024", title: "Porsche Cayenne Campaign", year: "2024", video: "cayenne2024_hover.mp4" },
+      { id: "cayennetastedrive", title: "Porsche Cayenne Taste Drive", year: "2024", video: "cayennetastedrive_hover.mp4" },
+      { id: "canadiantire", title: "Canadian Tire Motomaster Winter Edge II", year: "2023", video: "canadiantire-wintertire_hover.mp4" },
+      { id: "pckw", title: "Porsche PCKW Opening", year: "2023", video: "pckw_hover.mp4" },
+      { id: "pecdakar", title: "PEC Porsche 911 Dakar", year: "2023", video: "pecdakar_hover.mp4" },
+      { id: "myporscheapp", title: "My Porsche App", year: "2023", video: "myporscheapp_hover.mp4" },
+      { id: "pcv", title: "Porsche Taycan EV Roadtrip", year: "2023", video: "pcv_hover.mp4" },
+      { id: "vinfast", title: "VinFast Boundless Together", year: "2022", video: "vinfast_hover.mp4" },
+    ],
+  },
+  {
+    heading: "MUSIC VIDEOS",
+    items: [
+      { id: "halfwaybroken", title: "Halfway Broken by Luna Elle", year: "2024", video: "halfwaybroken_hover.mp4" },
+      { id: "offonanisland", title: "Off On An Island by Cooper", year: "2023", video: "offonanisland_hover.mp4" },
+    ],
+  },
+  {
+    heading: "LINKS",
+    items: [
+      { href: "https://www.imdb.com/name/nm7730137/", title: "IMDB" },
+    ],
+  },
+];
+---
+{sections.map((section) => (
+  <div class="projects-section">
+    <h3>{section.heading}</h3>
+    {section.items.map((item) =>
+      item.href ? (
+        <a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a>
+      ) : (
+        <a
+          href={`/#${item.id}`}
+          onclick={`if (window.openProjectModal) { event.preventDefault(); openProjectModal('${item.id}');${isDrawer ? " document.querySelector('.projects-close').click();" : ''} }`}
+          data-video={isDrawer ? item.video : undefined}
+          data-project-id={item.id}
+        >{item.title}</a>
+      )
+    )}
+  </div>
+))}
+
+<style>
+  .projects-section {
+    margin-bottom: 32px;
+  }
+
+  .projects-section h3 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    margin: 0 0 12px 0;
+    text-align: left;
+  }
+
+  .projects-section a {
+    display: block;
+    width: fit-content; /* the highlight hugs the title, not the whole column */
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 3px;
+    text-align: left;
+    /* Highlighter: a yellow stroke that swipes in left to right */
+    padding: 0 3px;
+    margin-left: -3px; /* keeps the text aligned with the headings */
+    background-image: linear-gradient(var(--highlight), var(--highlight));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    transition: background-size 0.25s ease-out;
+  }
+
+  .projects-section a:hover,
+  .projects-section a.is-active {
+    background-size: 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .projects-section a { transition: none; }
+  }
+
+</style>

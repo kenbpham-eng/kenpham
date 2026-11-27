@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,400;1,6..96,700&display=swap');
-
 /* Shared font variables */
 :root {
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    --font-name: 'Bodoni Moda', 'Bodoni 72', Didot, 'Playfair Display', Georgia, serif;
+    --font-primary: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-heading: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-name: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     /* Theme Colors - Dark Mode (default) */
     --carbon-black: #000000;
     --paper-white: #FCFCFC;
@@ -15,22 +13,33 @@
     --bg-color: #000000;
     --text-color: #F7F7F7;
     --text-secondary: #D9D9D9;
+
+    /* Theme tokens: the site is white; use these for all live-page colours */
+    --paper: #FFFFFF;
+    --ink: #111111;
+    --ink-muted: #6B6B6B;
+    --rule: #E6E6E6;
+    --highlight: #FAF0A0; /* highlighter yellow: project list hover */
 }
+
 
 
 html, body {
     font-family: var(--font-primary);
     -webkit-font-smoothing: antialiased;
-    background: var(--bg-color) !important;
-    color: var(--text-color) !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* Form controls do not inherit the page font by default */
+button, input, textarea, select { font-family: inherit; }
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 12px; }
-::-webkit-scrollbar-track { background: var(--carbon-black); }
-::-webkit-scrollbar-thumb { background: var(--gunmetal); border-radius: 0; border: 2px solid var(--carbon-black); }
-::-webkit-scrollbar-thumb:hover { background: #3A3A3D; }
-* { scrollbar-width: thin; scrollbar-color: var(--gunmetal) var(--carbon-black); }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 0; border: 2px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+* { scrollbar-width: thin; scrollbar-color: var(--rule) var(--paper); }
 /* Skip link */
 .skip-link {
     position: absolute; top: -40px; left: 0; background: #f2f2f2; color: #000; padding: 8px 16px;
@@ -40,4 +49,29 @@ html, body {
     top: 16px; left: 16px; background: #fff; color: #000; border-radius: 0; padding: 10px 14px;
     border: 1px solid #0002; box-shadow: 0 2px 8px #0006; position: fixed; width: auto; height: auto;
 }
-/* ...existing code... */
+
+/* Back to Top button */
+#backToTop{
+  display:none;
+  position:fixed;
+  bottom:32px;
+  right:32px;
+  z-index:200;
+  background:#000000cc;
+  color:#fff;
+  border:none;
+  border-radius:0;
+  width:48px;
+  height:48px;
+  box-shadow:0 2px 12px #0007;
+  cursor:pointer;
+  transition:opacity 0.2s, transform 0.12s ease, box-shadow 0.12s ease;
+  outline:none;
+  font-size:24px;
+  align-items:center;
+  justify-content:center;
+}
+#backToTop:hover{ background:#1a1a1aee; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.65); }
+#backToTop:active{ transform: translateY(0); background:#000000cc; }
+#backToTop:focus{ outline: 2px solid var(--ink); }
+#backToTop[hidden]{ display:none !important; }

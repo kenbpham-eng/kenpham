@@ -5,7 +5,7 @@
       "title": "Porsche Macan Family Campaign",
       "year": "2026",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:30",
       "description": "Production Company: Steak+Sizzle\n\nExecutive Producer: Jakob Pospiezynski\nDirector/Producer: Ken Pham\nEditor: Justin Dhama",
       "images": [
         {
@@ -53,11 +53,100 @@
       }
     },
     {
+      "id": "porscheartcar26",
+      "title": "Porsche Art Car x MEDẼIO",
+      "year": "2026",
+      "category": "Commercial",
+      "metadata": "Commercial · 0:57",
+      "description": "Production Company: Steak+Sizzle\n\nExecutive Producer/Creative Director: Jakob Pospiezynski\nProducer/Director: Ken Pham\nSound & Edit: Justin Dhama",
+      "images": [
+        {
+          "thumb": "/media/porscheartcar26_static.webp",
+          "full": "/media/porscheartcar26_static.webp",
+          "alt": "Porsche Art Car x MEDẼIO"
+        }
+      ],
+      "video": {
+        "src": "/media/porscheartcar26_hover.mp4",
+        "poster": "/media/porscheartcar26_static.webp"
+      },
+      "vimeoEmbeds": [
+        {
+          "src": "https://player.vimeo.com/video/1250504464?h=4dcf93c444&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "16x9",
+          "aspectRatio": "16/9"
+        }
+      ],
+      "vimeoVerticalSections": [
+        {
+          "title": "4x5",
+          "embeds": [
+            {
+              "src": "https://player.vimeo.com/video/1250504465?h=bc6156da3d&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+              "title": "Porsche Art Car x MEDẼIO 4x5",
+              "aspectRatio": "4/5"
+            }
+          ]
+        },
+        {
+          "title": "9x16",
+          "embeds": [
+            {
+              "src": "https://player.vimeo.com/video/1250504466?h=0078889bb9&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+              "title": "Porsche Art Car x MEDẼIO 9x16",
+              "aspectRatio": "9/16"
+            }
+          ]
+        }
+      ],
+      "gallery": {
+        "title": "Stills",
+        "aspectRatio": "16 / 9",
+        "images": [
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_00_23.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_00_23.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 1"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_10_21.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_10_21.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 2"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_14_10.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_14_10.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 3"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_18_18.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_18_18.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 4"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_22_23.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_22_23.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 5"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_24_01.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_24_01.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 6"
+          },
+          {
+            "thumb": "/portfolio/porscheartcar26/Timeline 1_01_00_38_21.webp",
+            "full": "/portfolio/porscheartcar26/Timeline 1_01_00_38_21.webp",
+            "alt": "Porsche Art Car x MEDẼIO Still 7"
+          }
+        ]
+      }
+    },
+    {
       "id": "bmwm4gt4",
       "title": "BMW M4 GT4",
       "year": "2025",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:49",
       "description": "Production Company: Steak+Sizzle Creative Works\n\nDirector/Producer: Ken Pham\n1st Assistant Director: Chris Monteiro\nDirector of Photography: Alessandro Lanzillotta\n1st Assistant Camera: Nick Abbate\nGaffer: Diego Barra\nSteadicam Operator: Liam VanderPloeg\nProduction Assistant: Sam Pike\nPhotographer: Brody White\nBTS: Erin Mitchell",
       "images": [
         {
@@ -79,7 +168,8 @@
       ],
       "gallery": {
         "title": "Stills",
-        "aspectRatio": "16 / 9",
+        "layout": "masonry",
+    "aspectRatio": "16 / 9",
         "images": [
           {
             "thumb": "/portfolio/bmwm4gt4/1.+DSC00126.jpg.webp",
@@ -144,7 +234,7 @@
       "title": "Couche-Tard",
       "year": "2026",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 2 spots",
       "description": "Agency: WPP\nProduction Company: Steak+Sizzle\n\nClient Lead/Producer: James Wright\nDirector/Producer: Ken Pham\nDirector of Photography: Kejd Kuqo\nKey Grip/Swing: Eric Bates\nSound Recordist: Edward Almeida\nEditor/Colourist: Federico Capellini\nProduction Assistant: Rachel Kramer",
       "images": [
         {
@@ -159,17 +249,16 @@
       },
       "vimeoEmbeds": [
         {
-          "src": "https://player.vimeo.com/video/1174229318?h=b88a435797&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1174229318?h=b88a435797&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "Combo Valeur / Meal Deal",
           "aspectRatio": "16/9"
         },
         {
-          "src": "https://player.vimeo.com/video/1174229355?h=5ca9c5ec70&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1174229355?h=5ca9c5ec70&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "On Revient / We'll Be Right Back",
           "aspectRatio": "16/9"
         }
       ],
-      "directorNote": "Every production comes with its own set of challenges and parameters. This one came with a lot of talent and experience both crew and actors, but was limited to two 4-hour days to capture a 30-second and 15-second spot, all while being mindful of the operating store. I'm very proud of the product especially with the circumstances we had to create in.",
       "gallery": {
         "title": "Stills",
         "aspectRatio": "16 / 9",
@@ -202,7 +291,7 @@
       "title": "Porsche x PUMA 911 Turbo 50Y Sneaker",
       "year": "2024",
       "category": "Commercial",
-      "metadata": "Commercial | Photography",
+      "metadata": "Photography",
       "description": "Production Company: Steak+Sizzle Creative Works\n\nCreative Director & Producer: Ken Pham\nPhotographer: Pat Ryder\nStylist: Aaron Scott Garcia\nModel: Tyrell Maclennan",
       "images": [
         {
@@ -217,41 +306,42 @@
       },
       "gallery": {
         "title": "Behind the Scenes",
-        "aspectRatio": "16 / 9",
+        "layout": "masonry",
+    "aspectRatio": "16 / 9",
         "images": [
           {
             "thumb": "/portfolio/porschexpuma/_JR_5491.webp",
-            "full": "/portfolio/porschexpuma/_JR_5491.jpg",
+            "full": "/portfolio/porschexpuma/_JR_5491-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_5778.webp",
-            "full": "/portfolio/porschexpuma/_JR_5778.jpg",
+            "full": "/portfolio/porschexpuma/_JR_5778-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_6029.webp",
-            "full": "/portfolio/porschexpuma/_JR_6029.jpg",
+            "full": "/portfolio/porschexpuma/_JR_6029-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_6113.webp",
-            "full": "/portfolio/porschexpuma/_JR_6113.jpg",
+            "full": "/portfolio/porschexpuma/_JR_6113-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_6643-Edit.webp",
-            "full": "/portfolio/porschexpuma/_JR_6643-Edit.jpg",
+            "full": "/portfolio/porschexpuma/_JR_6643-Edit-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_6969.webp",
-            "full": "/portfolio/porschexpuma/_JR_6969.jpg",
+            "full": "/portfolio/porschexpuma/_JR_6969-lg.webp",
             "alt": "Porsche x PUMA Set"
           },
           {
             "thumb": "/portfolio/porschexpuma/_JR_7009.webp",
-            "full": "/portfolio/porschexpuma/_JR_7009.jpg",
+            "full": "/portfolio/porschexpuma/_JR_7009-lg.webp",
             "alt": "Porsche x PUMA Set"
           }
         ]
@@ -262,7 +352,7 @@
       "title": "Porsche Cayenne Campaign",
       "year": "2024",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:28",
       "description": "Agency: Angry Butterfly\nProduction Company: Steak+Sizzle Creative Works\n\nSr. Producer: Jakob Pospieszynski\nProducer & Editor: Ken Pham",
       "images": [
         {
@@ -288,7 +378,7 @@
       "title": "Porsche Cayenne Taste Drive",
       "year": "2024",
       "category": "Commercial",
-      "metadata": "Commercial | Integrated Production",
+      "metadata": "Integrated Production · 0:55",
       "description": "Client: Porsche Cars Canada\nAgency Partners: Angry Butterfly, Conversation Agency, Sports Driving Canada\nProduction Company: Steak+Sizzle Creative Works\n\nSr. Producer, Director: Jakob Pospieszynski\nProducer: Ken Pham\nDirector of Photography: Owain Parri",
       "images": [
         {
@@ -301,6 +391,13 @@
         "src": "/media/cayennetastedrive_hover.mp4",
         "poster": "/media/cayennetastedrive_static.jpg"
       },
+      "vimeoEmbeds": [
+        {
+          "src": "https://player.vimeo.com/video/1250507016?h=c8c5c009be&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "Porsche Cayenne Taste Drive",
+          "aspectRatio": "16/9"
+        }
+      ],
       "gallery": {
         "title": "Stills",
         "aspectRatio": "16 / 9",
@@ -338,7 +435,7 @@
           "url": "https://thecma.ca/awards/2025-winner"
         },
         {
-          "title": "Canadian Marketing Awards 2025 Gold for Customer Experience & Shopper M.",
+          "title": "Canadian Marketing Awards 2025 Gold for Customer Experience & Shopper Marketing",
           "url": "https://thecma.ca/awards/2025-winner"
         }
       ],
@@ -643,7 +740,7 @@
       "title": "Volvo Awareness Campaign",
       "year": "2023",
       "category": "Branded Content",
-      "metadata": "Branded Content",
+      "metadata": "Branded Content · 3 spots",
       "description": "Production Company: Steak+Sizzle Creative Works\n\nExecutive Producer: Bonar Bulger\nDirector/Producer: Ken Pham",
       "images": [
         {
@@ -659,15 +756,18 @@
       "vimeoEmbeds": [
         {
           "src": "https://player.vimeo.com/video/1073057041?h=d1c8724a8c&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Neil x Volvo"
+          "title": "Neil x Volvo",
+          "aspectRatio": "9/16"
         },
         {
           "src": "https://player.vimeo.com/video/1073057034?h=1b5ad3fdcc&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Joe Martz x Volvo"
+          "title": "Joe Martz x Volvo",
+          "aspectRatio": "9/16"
         },
         {
           "src": "https://player.vimeo.com/video/1073057028?h=6ec435886b&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Lucas Scarfone x Volvo"
+          "title": "Lucas Scarfone x Volvo",
+          "aspectRatio": "9/16"
         }
       ],
       "gallery": {
@@ -752,7 +852,7 @@
       "title": "Teach, Play",
       "year": "2023",
       "category": "Documentary",
-      "metadata": "Documentary | 8 Minutes",
+      "metadata": "Documentary · 8 min",
       "description": "Production Company: StudioAM\n\nExecutive Producer: Chris Penrose & LayUp Basketball\nDirector: Ken Pham & Neil Anthony Watson\nEditor: Ian Simon",
       "images": [
         {
@@ -790,7 +890,7 @@
       "title": "Off On An Island by Cooper",
       "year": "2023",
       "category": "Music Video",
-      "metadata": "Music Video | 3 Minutes | Colour",
+      "metadata": "Music Video · 3 min",
       "description": "\n\nDirector: Ken Pham",
       "images": [
         {
@@ -841,31 +941,11 @@
       }
     },
     {
-      "id": "hitandrun",
-      "title": "Hit And Run",
-      "year": "2025",
-      "category": "Short Film",
-      "metadata": "Short Film | 7 Minutes | Colour",
-      "status": "Post-Production",
-      "description": "CURRENTLY IN POST-PRODUCTION",
-      "images": [
-        {
-          "thumb": "/media/hitandrun_static.webp",
-          "full": "/media/hitandrun_static.jpg",
-          "alt": "Hit And Run"
-        }
-      ],
-      "video": {
-        "src": "/media/hitandrun_hover.mp4",
-        "poster": "/media/hitandrun_static.jpg"
-      }
-    },
-    {
       "id": "thatwhichisheard",
       "title": "That Which Is Heard",
       "year": "2025",
       "category": "Documentary",
-      "metadata": "Documentary | 22 Minutes | Colour",
+      "metadata": "Documentary · 22 min",
       "description": "A stroke survivor, Shruthi Kothari and once in demand theatre performer finds her way back on stage for the first time in four years.\n\nFeaturing: Shruti Kothari, Ruth Goodwin, Liz Johnson and Ravi Jain\n\nDirector: Ken Pham\nProducer: Kirthiga Rajanayagam\nProduction Company: The Howland Company\nExecutive Producer: Ruth Goodwin, Shruti Kothari\nDirector of Photography: Owain Parri\nEditor: Sara Cabrera-Aragon\nSound Designer & Re-Recording Mixer: David Machado\nComposer: Joseph Chiu\n1st AC: Roya Delsol, Karina Dywanski\nSound Mixer: Ian Reynolds\nBoom Operator: Ogo Eze\nStills Photographer: Zeynep Doray\nColourist: Owain Parri\nTitle Designer: Lola Landekic\nTheatre Director: Ravi Jain\nAssociate Producer: Sebastian Biasucci\nStage Manager: Heather Bellingham, Sam Hale\nHead Technician: Adam Bromley\nMusic Supervision: Jody Colero and Victoria Beard\nPianist: Danny Provider",
       "images": [
         {
@@ -967,7 +1047,7 @@
       "title": "The Hall Pass",
       "year": "2024",
       "category": "Short Film",
-      "metadata": "Short Film | 11 Minutes | Drama/Thriller | Colour",
+      "metadata": "Short Film · 11 min",
       "description": "In a chance encounter, a ride-share driver struggling to navigate jealousy in his relationship, picks up his partner's celebrity hall pass as a passenger.\n\nFeaturing: Marc Donato, Rebecca Kwan, Noah Zulfikar and Demi Oliver\n\nToronto Laurels 2025\nToronto Short Film Festival Official Selection 2025\nCanada Shorts Finalist 2024\nNew Orleans International Film Awards Semi-Finalist 2024\n\nDirector: Ken Pham\nProducer: Lee J. Poichuck\nCo-Producers: Kirthiga Rajanayagam, Rebecca Kwan\n1st Assistant Director: Ian Simon\nDirector of Photography: Alessandro Lanzillotta\nProduction Designer: Serena Nguyen\nCo-Writers: Rebecca Kwan, Kirthiga Rajanayagam\nMusic Composer: Patrick Lawrence Zappia\nKey Rigging Grip: Nick Julian\nCostume Designer: Lucy Wong\nCostume Assistant: Aaron Scott\nEditor: Ken Pham\nSound Editors: David Machado Gómez, Jack Rudman, Patrick Lawrence Zappia\nMix Mastering: David Machado Gómez\nSound Recordists: David Machado Gómez, Ian Reynolds\nColourist: Grant McNair\nVisual Effects Editor: Samuel Armin\nHair & Make Up Artist: Shaniqua Gittens\nBTS Photographer: Alexander Panetta\nBTS Videographer: Anton Iakovenko\nProduction Assistants: Millie Tam, Tony Wu",
       "images": [
         {
@@ -986,32 +1066,32 @@
         "images": [
           {
             "thumb": "/portfolio/thehallpass/1. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/1. The Hall Pass - Screenshot.png",
+            "full": "/portfolio/thehallpass/1. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 1"
           },
           {
             "thumb": "/portfolio/thehallpass/2. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/2. The Hall Pass - Screenshot.png",
+            "full": "/portfolio/thehallpass/2. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 2"
           },
           {
             "thumb": "/portfolio/thehallpass/3. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/3. The Hall Pass - Screenshot.png",
+            "full": "/portfolio/thehallpass/3. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 3"
           },
           {
             "thumb": "/portfolio/thehallpass/4. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/4. The Hall Pass - Screenshot.png",
+            "full": "/portfolio/thehallpass/4. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 4"
           },
           {
             "thumb": "/portfolio/thehallpass/5. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/5. The Hall Pass - Screenshot.jpg",
+            "full": "/portfolio/thehallpass/5. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 5"
           },
           {
             "thumb": "/portfolio/thehallpass/6. The Hall Pass - Screenshot.webp",
-            "full": "/portfolio/thehallpass/6. The Hall Pass - Screenshot.png",
+            "full": "/portfolio/thehallpass/6. The Hall Pass - Screenshot-lg.webp",
             "alt": "The Hall Pass Still 6"
           }
         ]
@@ -1040,26 +1120,26 @@
       "title": "Get To Know Your Volkswagen Series",
       "year": "2024",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 4-part series",
       "description": "Agency: VML\nProduction Company: Steak+Sizzle\n\nProducing Director: Ken Pham\nCinematographer, Tiguan: Owain Parri\nCinematographer, Taos: Ben Rayner\nProduction Manager / DIT: Chris Monteiro\nKey Grip: Shane Azam\nColourist: Owain Parri\nOn-Set Recordist: Ian Reynolds\nProduction Assistant: Sam Pike",
       "vimeoEmbeds": [
         {
-          "src": "https://player.vimeo.com/video/1178615547?h=859a9ca503&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1178615547?h=859a9ca503&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "Taos_16x9_French_Hero",
           "aspectRatio": "16/9"
         },
         {
-          "src": "https://player.vimeo.com/video/1178615311?h=8162e4f105&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1178615311?h=8162e4f105&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "Taos_16x9_English_Hero",
           "aspectRatio": "16/9"
         },
         {
-          "src": "https://player.vimeo.com/video/1178615016?h=82f6c4319a&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1178615016?h=82f6c4319a&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "Tiguan_16x9_French_Hero",
           "aspectRatio": "16/9"
         },
         {
-          "src": "https://player.vimeo.com/video/1178614964?h=913c24d46b&badge=0&autopause=0&player_id=0&app_id=58479",
+          "src": "https://player.vimeo.com/video/1178614964?h=913c24d46b&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
           "title": "Tiguan_16x9_English_Hero",
           "aspectRatio": "16/9"
         }
@@ -1069,15 +1149,15 @@
           "title": "Tiguan_9x16_English_Social x3",
           "embeds": [
             {
-              "src": "https://player.vimeo.com/video/1178614949?h=822fa9dce8&badge=0&autopause=0&player_id=0&app_id=58479",
+              "src": "https://player.vimeo.com/video/1178614949?h=822fa9dce8&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
               "title": "Tiguan Social 1"
             },
             {
-              "src": "https://player.vimeo.com/video/1178614929?h=15926423f5&badge=0&autopause=0&player_id=0&app_id=58479",
+              "src": "https://player.vimeo.com/video/1178614929?h=15926423f5&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
               "title": "Tiguan Social 2"
             },
             {
-              "src": "https://player.vimeo.com/video/1178614912?h=1e18f6ce24&badge=0&autopause=0&player_id=0&app_id=58479",
+              "src": "https://player.vimeo.com/video/1178614912?h=1e18f6ce24&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
               "title": "Tiguan Social 3"
             }
           ]
@@ -1151,7 +1231,7 @@
       "title": "Toyota RAV4 2026 Launch",
       "year": "2026",
       "category": "Commercial",
-      "metadata": "Integrated Production | 30 Seconds | Colour",
+      "metadata": "Integrated Production · 0:38",
       "description": "Client: Toyota Motors Manufacturing Canada\nProduction Company: Steak+Sizzle\n\nDirector/Producer: Ken Pham\nDirector of Photography: Chris Monteiro\nPhotographer: Lucas Scarfone\nProduction Coordinator: Sam Pike\nEditor: Justin Dhama\nColourist: Federico Capellini",
       "images": [
         {
@@ -1164,28 +1244,35 @@
         "src": "/media/toyotarav42026_hover.mp4",
         "poster": "/media/toyotarav42026_static.webp"
       },
+      "vimeoEmbeds": [
+        {
+          "src": "https://player.vimeo.com/video/1250506908?h=ffb933be00&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "Toyota RAV4 2026 Launch",
+          "aspectRatio": "16/9"
+        }
+      ],
       "gallery": {
         "title": "Stills",
         "aspectRatio": "16 / 9",
         "images": [
           {
             "thumb": "/portfolio/toyotarav42026/Timeline 1_01_00_03_19.webp",
-            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_03_19.webp",
+            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_03_19-lg.webp",
             "alt": "Toyota RAV4 2026 Launch"
           },
           {
             "thumb": "/portfolio/toyotarav42026/Timeline 1_01_00_07_22.webp",
-            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_07_22.webp",
+            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_07_22-lg.webp",
             "alt": "Toyota RAV4 2026 Launch"
           },
           {
             "thumb": "/portfolio/toyotarav42026/Timeline 1_01_00_08_23.webp",
-            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_08_23.webp",
+            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_08_23-lg.webp",
             "alt": "Toyota RAV4 2026 Launch"
           },
           {
             "thumb": "/portfolio/toyotarav42026/Timeline 1_01_00_31_20.webp",
-            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_31_20.webp",
+            "full": "/portfolio/toyotarav42026/Timeline 1_01_00_31_20-lg.webp",
             "alt": "Toyota RAV4 2026 Launch"
           }
         ]
@@ -1196,12 +1283,13 @@
       "title": "Michelin Guide x Gail Simmons",
       "year": "2025",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:32",
       "description": "Client: Michelin Guide\nProduction Company: Steak+Sizzle\n\nProducer: Jakob Pospiezynski\nDirector: Ken Pham\nDirector of Photography: Owain Parri\nEditor: Justin Dhama\nSpecial Thank You: Gail Simmons, Bravo, NBC Universal, Bar Raval, Alo Restaurant, Aloette Restaurant, Four Seasons Hotel Toronto, City of Toronto",
       "vimeoEmbeds": [
         {
-          "src": "https://player.vimeo.com/video/1178589231?h=3891ee3423&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Michelin Guide x Gail Simmons"
+          "src": "https://player.vimeo.com/video/1178589231?h=3891ee3423&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "Michelin Guide x Gail Simmons",
+          "aspectRatio": "9/16"
         }
       ],
       "images": [
@@ -1221,22 +1309,22 @@
         "images": [
           {
             "thumb": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_00_14_16.webp",
-            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_00_14_16.webp",
+            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_00_14_16-lg.webp",
             "alt": "Michelin Guide x Gail Simmons"
           },
           {
             "thumb": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_01_38_00.webp",
-            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_01_38_00.webp",
+            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_01_38_00-lg.webp",
             "alt": "Michelin Guide x Gail Simmons"
           },
           {
             "thumb": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_04_27_16.webp",
-            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_04_27_16.webp",
+            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_04_27_16-lg.webp",
             "alt": "Michelin Guide x Gail Simmons"
           },
           {
             "thumb": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_05_32_06.webp",
-            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_05_32_06.webp",
+            "full": "/portfolio/michelinguide-gailsimmons/Timeline 1_01_05_32_06-lg.webp",
             "alt": "Michelin Guide x Gail Simmons"
           }
         ]
@@ -1247,7 +1335,7 @@
       "title": "Halfway Broken by Luna Elle",
       "year": "2024",
       "category": "Music Video",
-      "metadata": "Music Video | 2 Minutes | Colour",
+      "metadata": "Music Video · 3:23",
       "description": "\n\nCREDITS\nDirector: Ken Pham\nProducer: Ken Asafo, Hotfreestyle\nDirector of Photography: Owain Parri\nProduction Design: Michaela Kurimsky\nHair and Makeup: Gabrielle Jovellanos\nSpecial Thanks: Rebecca Kwan, Ian Simon and Broadview Flower Market",
       "images": [
         {
@@ -1267,7 +1355,6 @@
           "aspectRatio": "16/9"
         }
       ],
-      "directorNote": "This project was one of my favourites in regards to thinking outside the box and working with a very limited budget. I feel that sometimes scale doesn't have to come from money, and can come from creativity. Firstly, a very big thank you to Fieldworks for letting us use their beautiful space. Though the space is beautiful, I didn't want the music video to feel like it was shot inside a studio so I thought, why don't I buy a ton of flowers and use their existing plants to create our own ethereal world? We really wanted to approach the day with the intention to play. A lot of the times, there is always a shot list or a storyboard to work against, this was the opposite. Lead with instincts, intention and play.",
       "laurels": [
         {
           "src": "/portfolio/halfwaybroken/cropped-1.-TIMVF-logo-PNG.png",

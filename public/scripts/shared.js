@@ -12,21 +12,7 @@ export function initBackToTop() {
   btn.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); btn.blur(); }});
 }
 
-// Reading progress bar
-export function initProgressBar() {
-  const progressBar = document.getElementById('progress-bar');
-  if (!progressBar) return;
-  function updateProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
-    progressBar.style.width = progress + '%';
-  }
-  window.addEventListener('scroll', updateProgress);
-  updateProgress();
-}
 
 // Call these in your page scripts as needed:
-// import { initBackToTop, initProgressBar } from '/scripts/shared.js';
+// import { initBackToTop } from '/scripts/shared.js';
 // initBackToTop();
-// initProgressBar();

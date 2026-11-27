@@ -1,5 +1,6 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteSidebar from "../components/SiteSidebar.astro";
 import ProjectModal from "../components/ProjectModal.astro";
 const title = "Ken Pham | Director";
 ---
@@ -9,7 +10,7 @@ const title = "Ken Pham | Director";
       <link rel="stylesheet" href="/styles/main.css" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content="Portfolio of director Ken Pham. Work spanning narrative, documentary, commercial, and mixed media." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,6 +18,8 @@ const title = "Ken Pham | Director";
     
     <!-- Plausible Analytics -->
     <script defer data-domain="www.kenpham.ca" src="https://plausible.io/js/script.js"></script>
+    <!-- Queue custom events (e.g. "Project Open") fired before Plausible finishes loading -->
+    <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
     
     <!-- Open Graph / Twitter -->
     <meta property="og:site_name" content="Ken Pham" />
@@ -32,7 +35,9 @@ const title = "Ken Pham | Director";
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/home.css" />
     
     <script type="application/ld+json">
@@ -54,82 +59,84 @@ const title = "Ken Pham | Director";
     }
     </script>
   </head>
-  <body>
+  <body class="has-sidebar">
+    <SiteSidebar />
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <!-- Custom cursor bubble -->
-    <div class="cursor-bubble" id="cursorBubble">open project</div>
     <div class="wrap" style="overflow-x:clip;">
       <SiteHeader />
       
       <main id="main-content">
-      <!-- Category Filter -->
-      <div class="category-filter-wrap">
-        <div class="filter-options" id="filterOptions" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="short-film">Narrative</button>
-          <button class="filter-btn" data-filter="commercial">Commercial</button>
-          <button class="filter-btn" data-filter="documentary">Documentary</button>
-          <button class="filter-btn" data-filter="music-video">Music Videos</button>
-        </div>
-      </div>
 
       <div class="portfolio-grid">
 
         <!-- ========== TILES ========== -->
 
-        <button class="tile" data-category="commercial" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
+        <button class="tile tile--feature" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
+          <div class="hover-media">
+            <picture>
+              <source srcset="/media/twih_static.webp" type="image/webp" />
+              <img class="static" src="/media/twih_static.jpg" alt="That Which Is Heard" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+            </picture>
+            <video class="gif" muted playsinline preload="none" poster="/media/twih_static.webp">
+              <source src="/media/twih_hover.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="caption"><h3>That Which Is Heard <span>Documentary</span></h3></div>
+        </button>
+
+        <button class="tile" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/porschemacan_static.webp" type="image/webp" />
               <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="metadata" poster="/media/porschemacan_static.webp">
+            <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
               <source src="/media/porschemacan_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Porsche Macan Family Campaign <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Porsche Macan Family Campaign <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile has-overlay" data-category="documentary" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
+        <button class="tile" data-project-id="porscheartcar26" onclick="openProjectModal('porscheartcar26')" aria-label="View Porsche Art Car x MEDẼIO project">
           <div class="hover-media">
             <picture>
-              <source srcset="/media/twih_static.webp" type="image/webp" />
-              <img class="static" src="/media/twih_static.jpg" alt="That Which Is Heard" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
+              <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="metadata" poster="/media/twih_static.jpg">
-              <source src="/media/twih_hover.mp4" type="video/mp4">
+            <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
+              <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>That Which Is Heard <span>| Documentary</span></h3></div>
+          <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile has-overlay" data-category="music-video" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
+        <button class="tile" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
               <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
               <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Halfway Broken <span>| Music Video</span></h3></div>
+          <div class="caption"><h3>Halfway Broken <span>Music Video</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
+        <button class="tile" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
               <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
               <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Porsche Cayenne Taste Drive <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Porsche Cayenne Taste Drive <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="michelinguide-gailsimmons" onclick="openProjectModal('michelinguide-gailsimmons')" aria-label="View Michelin Guide x Gail Simmons project">
+        <button class="tile" data-project-id="michelinguide-gailsimmons" onclick="openProjectModal('michelinguide-gailsimmons')" aria-label="View Michelin Guide x Gail Simmons project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/michelinguide-gailsimmons_static.webp" type="image/webp" />
@@ -139,61 +146,62 @@ const title = "Ken Pham | Director";
               <source src="/media/michelinguide-gailsimmons_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Michelin Guide x Gail Simmons <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Michelin Guide x Gail Simmons <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="pckw" onclick="openProjectModal('pckw')" aria-label="View PCKW Opening project">
+        <button class="tile" data-project-id="pckw" onclick="openProjectModal('pckw')" aria-label="View PCKW Opening project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/pckw_static.webp" type="image/webp" />
               <img class="static" src="/media/pckw_static.jpg" alt="PCKW Opening" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pckw_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/pckw_static.webp">
               <source src="/media/pckw_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>PCKW Opening <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>PCKW Opening <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile has-overlay" data-category="short-film" data-project-id="thehallpass" onclick="openProjectModal('thehallpass')" aria-label="View The Hall Pass short film project">
+        <button class="tile" data-project-id="thehallpass" onclick="openProjectModal('thehallpass')" aria-label="View The Hall Pass short film project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/hallpass_static.webp" type="image/webp" />
               <img class="static" src="/media/hallpass_static.jpg" alt="The Hall Pass" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="metadata" poster="/media/hallpass_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/hallpass_static.webp">
               <source src="/media/hallpass_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>The Hall Pass <span>| Short Film</span></h3></div>
+          <div class="caption"><h3>The Hall Pass <span>Short Film</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="bmwm4gt4" onclick="openProjectModal('bmwm4gt4')" aria-label="View BMW M4 GT4 project">
+        <button class="tile" data-project-id="bmwm4gt4" onclick="openProjectModal('bmwm4gt4')" aria-label="View BMW M4 GT4 project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/bmwm4gt4_static.webp" type="image/webp" />
               <img class="static" src="/media/bmwm4gt4_static.jpg" alt="BMW M4 GT4" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/bmwm4gt4_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/bmwm4gt4_static.webp">
               <source src="/media/bmwm4gt4_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>BMW M4 GT4 <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>BMW M4 GT4 <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="couchetard" onclick="openProjectModal('couchetard')" aria-label="View Couche-Tard project">
+        <button class="tile" data-project-id="couchetard" onclick="openProjectModal('couchetard')" aria-label="View Couche-Tard project">
           <div class="hover-media">
             <picture>
+              <source srcset="/media/couchetard_static.webp" type="image/webp" />
               <img class="static" src="/media/couchetard_static.jpg" alt="Couche-Tard" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/couchetard_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/couchetard_static.webp">
               <source src="/media/couchetard_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Couche-Tard <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Couche-Tard <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="porschexpuma" onclick="openProjectModal('porschexpuma')" aria-label="View Porsche x PUMA project">
+        <button class="tile" data-project-id="porschexpuma" onclick="openProjectModal('porschexpuma')" aria-label="View Porsche x PUMA project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/porschexpuma_static.webp" type="image/webp" />
@@ -203,86 +211,75 @@ const title = "Ken Pham | Director";
               <source src="/media/porschexpuma_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Porsche x PUMA <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Porsche x PUMA <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile has-overlay" data-category="short-film" data-project-id="hitandrun" onclick="openProjectModal('hitandrun')" aria-label="View Hit And Run project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/hitandrun_static.webp" type="image/webp" />
-              <img class="static" src="/media/hitandrun_static.jpg" alt="Hit And Run" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <div class="overlay"><p>CURRENTLY IN POST-PRODUCTION</p></div>
-          </div>
-          <div class="caption"><h3>Hit And Run <span>| Short Film</span></h3></div>
-        </button>
-
-        <button class="tile" data-category="music-video" data-project-id="offonanisland" onclick="openProjectModal('offonanisland')" aria-label="View Off On An Island project">
+        <button class="tile" data-project-id="offonanisland" onclick="openProjectModal('offonanisland')" aria-label="View Off On An Island project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/offonanisland_static.webp" type="image/webp" />
               <img class="static" src="/media/offonanisland_static.jpg" alt="Off On An Island" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/offonanisland_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/offonanisland_static.webp">
               <source src="/media/offonanisland_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Off On An Island <span>| Music Video</span></h3></div>
+          <div class="caption"><h3>Off On An Island <span>Music Video</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="cayenne2024" onclick="openProjectModal('cayenne2024')" aria-label="View Porsche Cayenne Campaign project">
+        <button class="tile" data-project-id="cayenne2024" onclick="openProjectModal('cayenne2024')" aria-label="View Porsche Cayenne Campaign project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/cayenne2024_static.webp" type="image/webp" />
               <img class="static" src="/media/cayenne2024_static.jpg" alt="Porsche Cayenne 2024" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/cayenne2024_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/cayenne2024_static.webp">
               <source src="/media/cayenne2024_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Porsche Cayenne Campaign <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Porsche Cayenne Campaign <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="pecdakar" onclick="openProjectModal('pecdakar')" aria-label="View PEC Porsche 911 Dakar project">
+        <button class="tile" data-project-id="pecdakar" onclick="openProjectModal('pecdakar')" aria-label="View PEC Porsche 911 Dakar project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/pecdakar_static.webp" type="image/webp" />
               <img class="static" src="/media/pecdakar_static.jpg" alt="PEC Porsche 911 Dakar" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pecdakar_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/pecdakar_static.webp">
               <source src="/media/pecdakar_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>PEC Porsche 911 Dakar <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>PEC Porsche 911 Dakar <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="myporscheapp" onclick="openProjectModal('myporscheapp')" aria-label="View My Porsche App project">
+        <button class="tile" data-project-id="myporscheapp" onclick="openProjectModal('myporscheapp')" aria-label="View My Porsche App project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/myporscheapp_static.webp" type="image/webp" />
               <img class="static" src="/media/myporscheapp_static.jpg" alt="My Porsche App" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/myporscheapp_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/myporscheapp_static.webp">
               <source src="/media/myporscheapp_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>My Porsche App <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>My Porsche App <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="pcv" onclick="openProjectModal('pcv')" aria-label="View Porsche Taycan EV Roadtrip project">
+        <button class="tile" data-project-id="pcv" onclick="openProjectModal('pcv')" aria-label="View Porsche Taycan EV Roadtrip project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/pcv_static.webp" type="image/webp" />
               <img class="static" src="/media/pcv_static.jpg" alt="Porsche Taycan EV Roadtrip" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/pcv_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/pcv_static.webp">
               <source src="/media/pcv_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Porsche Taycan EV Roadtrip <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Porsche Taycan EV Roadtrip <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="toyotarav42026" onclick="openProjectModal('toyotarav42026')" aria-label="View Toyota RAV4 2026 Launch project">
+        <button class="tile" data-project-id="toyotarav42026" onclick="openProjectModal('toyotarav42026')" aria-label="View Toyota RAV4 2026 Launch project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/toyotarav42026_static.webp" type="image/webp" />
@@ -292,75 +289,36 @@ const title = "Ken Pham | Director";
               <source src="/media/toyotarav42026_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Toyota RAV4 2026 Launch <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Toyota RAV4 2026 Launch <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="canadiantire" onclick="openProjectModal('canadiantire')" aria-label="View Canadian Tire Motomaster Winter Edge II project">
+        <button class="tile" data-project-id="canadiantire" onclick="openProjectModal('canadiantire')" aria-label="View Canadian Tire Motomaster Winter Edge II project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/canadiantire-wintertire_static.webp" type="image/webp" />
               <img class="static" src="/media/canadiantire-wintertire_static.jpg" alt="Canadian Tire Motomaster Winter Edge II" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/canadiantire-wintertire_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/canadiantire-wintertire_static.webp">
               <source src="/media/canadiantire-wintertire_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Canadian Tire Motomaster Winter Edge II <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Canadian Tire Motomaster Winter Edge II <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="driveyourownpath" onclick="openProjectModal('driveyourownpath')" aria-label="View Drive Your Own Path project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/driveyourownpath_static.webp" type="image/webp" />
-              <img class="static" src="/media/driveyourownpath_static.jpg" alt="Drive Your Own Path" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/driveyourownpath_static.jpg">
-              <source src="/media/driveyourownpath_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Drive Your Own Path <span>| Branded Content</span></h3></div>
-        </button>
-
-        <button class="tile" data-category="commercial" data-project-id="volvoawareness" onclick="openProjectModal('volvoawareness')" aria-label="View Volvo Awareness Campaign project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/volvoawareness_static.webp" type="image/webp" />
-              <img class="static" src="/media/volvoawareness_static.jpg" alt="Volvo Awareness Campaign" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/volvoawareness_static.jpg">
-              <source src="/media/volvoawareness_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Volvo Awareness Campaign <span>| Branded Content</span></h3></div>
-        </button>
-
-        <button class="tile" data-category="documentary" data-project-id="teachplay" onclick="openProjectModal('teachplay')" aria-label="View Teach, Play project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/teachplay_static.webp" type="image/webp" />
-              <img class="static" src="/media/teachplay_static.jpg" alt="Teach, Play" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/teachplay_static.jpg">
-              <source src="/media/teachplay_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Teach, Play <span>| Documentary</span></h3></div>
-        </button>
-
-        <button class="tile" data-category="commercial" data-project-id="vinfast" onclick="openProjectModal('vinfast')" aria-label="View VinFast Boundless Together project">
+        <button class="tile" data-project-id="vinfast" onclick="openProjectModal('vinfast')" aria-label="View VinFast Boundless Together project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/vinfast_static.webp" type="image/webp" />
               <img class="static" src="/media/vinfast_static.jpg" alt="VinFast Boundless Together" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/vinfast_static.jpg">
+            <video class="gif" muted playsinline preload="none" poster="/media/vinfast_static.webp">
               <source src="/media/vinfast_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>VinFast Boundless Together <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>VinFast Boundless Together <span>Commercial</span></h3></div>
         </button>
 
-        <button class="tile" data-category="commercial" data-project-id="volkswagen-walkaround" onclick="openProjectModal('volkswagen-walkaround')" aria-label="View Get To Know Your Volkswagen Series project">
+        <button class="tile" data-project-id="volkswagen-walkaround" onclick="openProjectModal('volkswagen-walkaround')" aria-label="View Get To Know Your Volkswagen Series project">
           <div class="hover-media">
             <picture>
               <source srcset="/media/volkswagen-walkaround_static.webp" type="image/webp" />
@@ -370,7 +328,7 @@ const title = "Ken Pham | Director";
               <source src="/media/volkswagen-walkaround_hover.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="caption"><h3>Get To Know Your Volkswagen Series <span>| Commercial</span></h3></div>
+          <div class="caption"><h3>Get To Know Your Volkswagen Series <span>Commercial</span></h3></div>
         </button>
 
       </div>
@@ -384,65 +342,8 @@ const title = "Ken Pham | Director";
       ↑
     </button>
 
-    <!-- Mobile Tap Indicator -->
-    <div class="tap-indicator" id="tapIndicator">
-      <span class="tap-indicator-icon">👆</span>
-      Tap once to preview, tap again to view project
-    </div>
-
     <script>window.__isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches;</script>
 
-    <script>
-      // Category Filter Logic
-      document.addEventListener('DOMContentLoaded', () => {
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const tiles = document.querySelectorAll('.tile[data-category]');
-
-        filterBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-
-            // Update active button
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Filter tiles
-            tiles.forEach(tile => {
-              if (filter === 'all' || tile.dataset.category === filter) {
-                tile.classList.remove('filtered-out');
-              } else {
-                tile.classList.add('filtered-out');
-              }
-            });
-          });
-        });
-
-        // Mobile Tap Indicator (first-time visitors)
-        const isTouch = window.__isTouch;
-        const tapIndicator = document.getElementById('tapIndicator');
-        const hasSeenTapIndicator = localStorage.getItem('hasSeenTapIndicator');
-
-        if (isTouch && !hasSeenTapIndicator && tapIndicator) {
-          // Show indicator after a short delay
-          setTimeout(() => {
-            tapIndicator.classList.add('visible');
-
-            // Hide after 5 seconds
-            setTimeout(() => {
-              tapIndicator.classList.remove('visible');
-              localStorage.setItem('hasSeenTapIndicator', 'true');
-            }, 5000);
-          }, 1500);
-
-          // Also hide on first tap
-          document.addEventListener('touchstart', function hideTapIndicator() {
-            tapIndicator.classList.remove('visible');
-            localStorage.setItem('hasSeenTapIndicator', 'true');
-            document.removeEventListener('touchstart', hideTapIndicator);
-          }, { once: true });
-        }
-      });
-    </script>
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
@@ -461,112 +362,74 @@ const title = "Ken Pham | Director";
     </script>
 
     <script>
-      // Custom cursor bubble for tiles
-      document.addEventListener('DOMContentLoaded', () => {
-        const cursorBubble = document.getElementById('cursorBubble');
-        const isTouch = window.__isTouch;
-
-        if (!isTouch && cursorBubble) {
-          const tiles = document.querySelectorAll('.tile');
-
-          document.addEventListener('mousemove', (e) => {
-            cursorBubble.style.left = e.clientX + 'px';
-            cursorBubble.style.top = e.clientY + 'px';
-          });
-
-          tiles.forEach(tile => {
-            tile.addEventListener('mouseenter', () => {
-              cursorBubble.classList.add('visible');
-            });
-
-            tile.addEventListener('mouseleave', () => {
-              cursorBubble.classList.remove('visible');
-            });
-          });
-        }
-      });
-    </script>
-
-    <script>
       document.addEventListener("DOMContentLoaded", () => {
         const isTouch = window.__isTouch;
         const vids = document.querySelectorAll('.portfolio-grid video.gif');
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(({ isIntersecting, target }) => {
-            if (!isIntersecting) return;
-            if (target.preload !== 'metadata') target.preload = 'metadata';
-            if (target.readyState < 2) target.load();
-          });
-        }, { rootMargin: '300px 0px' });
 
-        vids.forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); io.observe(v); });
-
+        // Touch devices have no hover preview, so skip loading the videos entirely
         if (!isTouch) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach(({ isIntersecting, target }) => {
+              if (!isIntersecting) return;
+              if (target.preload !== 'metadata') target.preload = 'metadata';
+              if (target.readyState < 2) target.load();
+            });
+          }, { rootMargin: '300px 0px' });
+
           vids.forEach(v => {
+            v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+            io.observe(v);
             const tile = v.closest('.tile');
             tile.addEventListener('mouseenter', () => v.play().catch(()=>{}));
             tile.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
           });
-        } else {
-          // Mobile double-tap: first tap shows hover, second tap navigates
-          let activeTile = null;
-          document.querySelectorAll('.tile').forEach(tile => {
-            const link = tile.tagName === 'A' ? tile : null;
-            const video = tile.querySelector('video.gif');
-
-            tile.addEventListener('click', (e) => {
-              // If this tile is already active, allow navigation
-              if (activeTile === tile) {
-                if (video) {
-                  video.pause();
-                  video.currentTime = 0;
-                }
-                activeTile = null;
-                return; // Let the link navigate
-              }
-
-              // First tap: prevent navigation and activate
-              if (link) e.preventDefault();
-
-              // Reset previous active tile
-              if (activeTile && activeTile !== tile) {
-                const prevVideo = activeTile.querySelector('video.gif');
-                if (prevVideo) {
-                  prevVideo.pause();
-                  prevVideo.currentTime = 0;
-                }
-                activeTile.classList.remove('mobile-active');
-              }
-
-              // Activate this tile
-              activeTile = tile;
-              tile.classList.add('mobile-active');
-              if (video) video.play().catch(()=>{});
-
-              // Auto-reset after 3 seconds
-              setTimeout(() => {
-                if (activeTile === tile) {
-                  if (video) {
-                    video.pause();
-                    video.currentTime = 0;
-                  }
-                  tile.classList.remove('mobile-active');
-                  activeTile = null;
-                }
-              }, 3000);
-            });
-          });
         }
 
-        // Remove animation after it completes to allow hover transform
-        document.querySelectorAll('.tile').forEach((tile, index) => {
-          const delay = (index + 1) * 50; // 0.05s per tile
-          const animationDuration = 600; // 0.6s
-          setTimeout(() => {
-            tile.classList.add('loaded');
-          }, delay + animationDuration);
-        });
+      });
+    </script>
 
+    <script>
+      // Sidebar: link list titles with their grid tiles; open a project named in the URL (#id)
+      document.addEventListener('DOMContentLoaded', () => {
+        const fromHash = decodeURIComponent(location.hash.slice(1));
+        if (fromHash && document.querySelector(`.tile[data-project-id="${CSS.escape(fromHash)}"]`)) {
+          const open = () => window.openProjectModal && window.openProjectModal(fromHash);
+          // the modal script may finish loading after this one
+          if (window.openProjectModal) open(); else window.addEventListener('load', open, { once: true });
+        }
+
+        const sidebar = document.querySelector('.site-sidebar');
+        const grid = document.querySelector('.portfolio-grid');
+        if (!sidebar || !grid || window.__isTouch) return;
+
+        // Pausing on a title brings its tile into view if it's off-screen. The short delay means
+        // sweeping the mouse across the list doesn't scroll; projects link to tiles by data-project-id.
+        const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const offScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; };
+        let scrollTimer;
+
+        sidebar.querySelectorAll('a[data-project-id]').forEach(link => {
+          const tile = grid.querySelector(`.tile[data-project-id="${link.dataset.projectId}"]`);
+          if (!tile) return;
+          const video = tile.querySelector('video.gif');
+          link.addEventListener('mouseenter', () => {
+            grid.classList.add('has-linked');
+            tile.classList.add('is-linked');
+            if (video) video.play().catch(() => {});
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => {
+              if (offScreen(tile)) tile.scrollIntoView({ behavior: smooth, block: 'center' });
+            }, 150);
+          });
+          link.addEventListener('mouseleave', () => {
+            clearTimeout(scrollTimer);
+            grid.classList.remove('has-linked');
+            tile.classList.remove('is-linked');
+            if (video) { video.pause(); video.currentTime = 0; }
+          });
+          tile.addEventListener('mouseenter', () => link.classList.add('is-active'));
+          tile.addEventListener('mouseleave', () => link.classList.remove('is-active'));
+        });
       });
     </script>
 
@@ -575,135 +438,5 @@ const title = "Ken Pham | Director";
       initBackToTop();
     </script>
 
-    <!-- Horizontal scroll sections engine -->
-    <script>
-      (function () {
-        const isMobile = () => window.innerWidth <= 768;
-
-        // Measure and cache header height as CSS var
-        function setHeaderHeight() {
-          const h = document.querySelector('.site-header');
-          if (h) document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px');
-        }
-        setHeaderHeight();
-        window.addEventListener('resize', setHeaderHeight);
-
-        const wrapper  = document.getElementById('sectionsWrapper');
-        const inner    = document.getElementById('sectionsInner');
-        const navBtns  = document.querySelectorAll('.section-nav-btn');
-        const panels   = document.querySelectorAll('.section-panel');
-        const scrollHint = document.getElementById('scrollHint');
-        const NUM      = 3; // number of panels
-
-        if (!wrapper || !inner) return;
-
-        let lastState = '';
-
-        function getSectionIndex(progress) {
-          return Math.min(NUM - 1, Math.round(progress * (NUM - 1)));
-        }
-
-        function update() {
-          if (isMobile()) {
-            inner.style.transform = '';
-            return;
-          }
-
-          const rect = wrapper.getBoundingClientRect();
-          const scrolled   = -rect.top;
-          const scrollable = wrapper.offsetHeight - window.innerHeight;
-
-          // Scroll hint near bottom of grid
-          if (scrollHint) {
-            scrollHint.classList.toggle('visible', window.scrollY >= wrapper.offsetTop - window.innerHeight * 0.5);
-          }
-
-          if (scrolled <= 0) {
-            inner.style.transform = 'translateX(0)';
-            setActive(-1, false); // -1 = portfolio/grid
-            if (-rect.top > -window.innerHeight) panels[0]?.classList.add('entered');
-            return;
-          }
-          if (scrolled >= scrollable) {
-            inner.style.transform = `translateX(-${(NUM - 1) * 100}vw)`;
-            setActive(NUM - 1, true);
-            panels.forEach(p => p.classList.add('entered'));
-            return;
-          }
-
-          const progress    = scrolled / scrollable;
-          const translateVw = progress * (NUM - 1) * 100;
-          inner.style.transform = `translateX(-${translateVw}vw)`;
-
-          const idx = getSectionIndex(progress);
-          setActive(idx, true);
-
-          panels.forEach((panel, i) => {
-            if (i * 100 - translateVw < 80) panel.classList.add('entered');
-          });
-        }
-
-        function setActive(idx, inSections) {
-          const state = inSections ? `s${idx}` : 'grid';
-          if (state === lastState) return;
-          lastState = state;
-
-          navBtns.forEach((btn, i) => btn.classList.toggle('active', inSections && i === idx));
-
-          const sectionIds = ['about', 'press', 'contact'];
-          window.dispatchEvent(new CustomEvent('sectionchange', {
-            detail: inSections ? sectionIds[idx] : null
-          }));
-        }
-
-        window.addEventListener('scroll', update, { passive: true });
-        // Run after layout — rAF ensures DOM measurements are accurate
-        requestAnimationFrame(() => requestAnimationFrame(update));
-
-        // Section nav button clicks
-        navBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = parseInt(btn.dataset.idx, 10);
-            scrollToSectionIndex(idx);
-          });
-        });
-
-        // Intercept hash-anchor nav links (e.g. /#about)
-        document.addEventListener('click', (e) => {
-          const link = e.target.closest('a[href]');
-          if (!link) return;
-          const href = link.getAttribute('href');
-          const match = href.match(/^\/?#(about|press|contact)$/);
-          if (match) {
-            e.preventDefault();
-            const sectionIds = ['about', 'press', 'contact'];
-            const idx = sectionIds.indexOf(match[1]);
-            if (idx >= 0) scrollToSectionIndex(idx);
-            history.pushState(null, '', '/#' + match[1]);
-          }
-          // Portfolio link scrolls back to top
-          if (href === '/' && window.location.pathname === '/') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        });
-
-        function scrollToSectionIndex(idx) {
-          const scrollable = wrapper.offsetHeight - window.innerHeight;
-          const targetY = wrapper.offsetTop + (idx / (NUM - 1)) * scrollable;
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
-
-        // Handle initial hash on load
-        const hashMap = { about: 0, press: 1, contact: 2 };
-        const initHash = window.location.hash.replace('#', '');
-        if (initHash in hashMap) {
-          // Wait for layout to settle before scrolling
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            scrollToSectionIndex(hashMap[initHash]);
-          }));
-        }
-      })();
-    </script>
   </body>
 </html>

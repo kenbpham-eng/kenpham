@@ -1,0 +1,140 @@
+---
+import ProjectList from "./ProjectList.astro";
+// Desktop (1024px+) site navigation: name, role, page links, contact icons and the project list
+// in one fixed left column. Pages that use it add class="has-sidebar" to <body>, which hides the
+// top header at desktop widths. Below 1024px this is hidden and SiteHeader (with its drawer) takes over.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'Portfolio' },
+  { href: '/about', label: 'About' },
+  { href: '/press', label: 'Press' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+<aside class="site-sidebar" aria-label="Site navigation">
+  <div class="sb-identity">
+    <h1 class="sb-name"><a href="/">Ken Pham</a></h1>
+    <p class="sb-role">Director</p>
+  </div>
+
+  <nav class="sb-nav" aria-label="Pages">
+    {links.map((l) => (
+      <a href={l.href} class={path === l.href ? 'active' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+
+  <div class="sb-icons">
+    <a href="mailto:kenbpham@icloud.com" aria-label="Email">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m2 7 10 7 10-7"/>
+      </svg>
+    </a>
+    <a href="https://www.instagram.com/iamkenpham" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="18" cy="6" r="1"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="sb-projects">
+    <ProjectList variant="sidebar" />
+  </div>
+</aside>
+
+<style>
+  .site-sidebar { display: none; }
+
+  @media (min-width: 1024px) {
+    .site-sidebar {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 40px; /* level with the top of the page content */
+      left: 32px;
+      bottom: 24px;
+      width: 256px; /* fits the longest project title on one line */
+      overflow-y: auto;
+      padding-right: 8px;
+      z-index: 100;
+    }
+  }
+
+  .sb-identity { margin-bottom: 28px; }
+
+  .sb-name {
+    margin: 0;
+    font-family: var(--font-name);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sb-name a { color: var(--ink); text-decoration: none; }
+
+  .sb-role {
+    margin: 8px 0 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* Page links share the project titles' type and one-per-line format */
+  .sb-nav {
+    margin-bottom: 16px;
+  }
+
+  .sb-nav a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 3px;
+    transition: opacity 0.2s ease;
+  }
+
+  .sb-nav a:hover {
+    opacity: 0.6;
+    text-decoration: underline;
+  }
+
+  .sb-nav a.active {
+    text-decoration: underline;
+  }
+
+  .sb-projects :global(.projects-section a) {
+    white-space: nowrap;
+  }
+
+  .sb-icons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .sb-icons a { color: var(--ink-muted); transition: color 0.2s ease; }
+  .sb-icons a:hover { color: var(--ink); }
+
+  .sb-name a:focus-visible,
+  .sb-nav a:focus-visible,
+  .sb-icons a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+</style>
+
+<style is:global>
+  /* Pages with the sidebar: at desktop widths the top header goes away and content shifts right of the sidebar */
+  @media (min-width: 1024px) {
+    body.has-sidebar .site-header { display: none; }
+    body.has-sidebar .wrap { padding-left: 336px; } /* 32 gutter + 256 sidebar + 8 + 40 gap */
+    /* Page content starts level with the name, like the homepage grid */
+    body.has-sidebar main#main-content:not(.notfound) { margin-top: 0; }
+    body.has-sidebar main#main-content:not(.notfound) > :first-child { margin-top: 0; }
+  }
+</style>

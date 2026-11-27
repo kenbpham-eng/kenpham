@@ -1,0 +1,96 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteSidebar from "../components/SiteSidebar.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+const title = "Ken Pham | Page Not Found";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Plausible Analytics (records 404s, which surfaces broken inbound links) -->
+    <script defer data-domain="www.kenpham.ca" src="https://plausible.io/js/script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <!-- Instrument Sans's default subsets omit Ẽ (used in "MEDẼIO" in the project list); this tiny subset supplies it -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&text=%E1%BA%BC&display=swap" rel="stylesheet">
+
+    <style>
+      .wrap { max-width:100%; margin:0 auto; padding:32px; }
+
+      @media (max-width: 768px) {
+        .wrap { padding: 24px; }
+      }
+
+      .notfound {
+        min-height: 55vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 0;
+      }
+
+      .notfound-label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin: 0 0 20px 0;
+      }
+
+      .notfound-headline {
+        font-family: var(--font-name);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.02;
+        color: var(--ink);
+        margin: 0 0 40px 0;
+      }
+
+      .notfound-link {
+        align-self: flex-start;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 1px;
+        transition: opacity 0.2s ease;
+      }
+
+      .notfound-link:hover {
+        opacity: 0.7;
+      }
+
+      .notfound-link:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body class="has-sidebar">
+    <SiteSidebar />
+    <div class="wrap">
+      <SiteHeader />
+
+      <main id="main-content" class="notfound">
+        <p class="notfound-label">404 · Page not found</p>
+        <h2 class="notfound-headline">This one didn't make the cut.</h2>
+        <a href="/" class="notfound-link">Back to the work →</a>
+      </main>
+
+      <SiteFooter />
+    </div>
+  </body>
+</html>
