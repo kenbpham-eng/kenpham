@@ -25,10 +25,15 @@
   .tile--feature .hover-media{ aspect-ratio:16/9; flex:none; }
 }
 
-/* Lead block: the film poster (one column wide, two rows tall) with four tiles beside it, in its own grid.
-   Rows below come in strips of three (.tile-row). In the three-column layouts every image height is set
-   from the grid width (--c = one column), so tiles can grow on hover without the layout drifting */
+/* Lead block: the film poster with four tiles beside it, in its own grid. On desktop the side tiles sit in
+   two stacks (.lead-col): Macan over Halfway Broken, Art Car over Cayenne. Elsewhere the stacks dissolve
+   and data-seq keeps reading order. Rows below come in strips of three (.tile-row). In the three-column
+   layouts every image height is set from the grid width (--c = one column), so tiles can grow on hover
+   without the layout drifting */
 .lead-block{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); gap:4px; }
+.lead-col{ display:contents; }
+.lead-block .tile[data-seq="1"]{ order:1; } .lead-block .tile[data-seq="2"]{ order:2; }
+.lead-block .tile[data-seq="3"]{ order:3; } .lead-block .tile[data-seq="4"]{ order:4; }
 .tile-row{ display:contents; } /* phones and two-column layouts: tiles flow straight into the grid */
 .tile--poster .hover-media{ aspect-ratio:1007/1142; } /* phones: the poster at its own proportions */
 @media (min-width:768px){
@@ -47,55 +52,51 @@
 /* Three-column layouts (900-1023px, and 1280px+) */
 @media (min-width:900px) and (max-width:1023px), (min-width:1280px){
   .portfolio-grid{ container-type:inline-size; --c: calc((100cqw - 8px) / 3); }
-  /* Columns in lengths (not fr) so they animate. --p: the poster's width at its own 1007:1142 shape for
-     the current row heights, so the poster grows with its rows and is never cropped */
-  .lead-block{
-    --h: calc(var(--c) * 9 / 16); --r1: var(--h); --r2: var(--h);
-    --pcap: 0px; /* a side tile's title (29px) when one is hovered: the poster grows to cover it */
-    --p: calc((var(--r1) + var(--r2) + 4px + var(--pcap)) * 1007 / 1142);
-    grid-template-columns: var(--c) var(--c) var(--c);
-  }
-  .tile--poster{ align-self:start; }
-  .tile--poster .hover-media{ flex:none; height:calc(var(--r1) + var(--r2) + 4px + var(--pcap)); }
-  .lead-block > .tile:nth-child(2) .hover-media, .lead-block > .tile:nth-child(3) .hover-media{ height:var(--r1); }
-  .lead-block > .tile:nth-child(4) .hover-media, .lead-block > .tile:nth-child(5) .hover-media{ height:var(--r2); }
+  /* Columns in lengths (not fr) so they animate. The poster keeps a fixed size; in each stack --a/--b
+     are the top and bottom images' heights */
+  .lead-block{ --h: calc(var(--c) * 9 / 16); grid-template-columns: var(--c) var(--c) var(--c); }
+  .lead-col{ display:flex; flex-direction:column; gap:4px; min-width:0; align-self:start; --a: var(--h); --b: var(--h); }
+  .tile--poster{ align-self:start; grid-row:auto; } /* one row: the stacks sit beside it */
+  .tile--poster .hover-media{ flex:none; height:calc(var(--h) * 2 + 4px); }
+  .lead-col > .tile:first-child .hover-media{ height:var(--a); }
+  .lead-col > .tile:last-child .hover-media{ height:var(--b); }
   .tile-row{ grid-column:1 / -1; display:flex; align-items:stretch; gap:4px; --row-h: calc(var(--c) * 9 / 16); }
   .tile-row > .tile{ flex:1 1 0; min-width:0; }
+  /* A short last row (one or two tiles) keeps normal-width tiles, aligned left */
+  .tile-row:not(:has(> :nth-child(3))) > .tile{ flex:0 0 var(--c); }
   .tile-row > .tile .hover-media{ aspect-ratio:auto; height:var(--row-h); }
 }
 
-/* Hover growth (three-column layouts): the hovered tile grows about 10% and the tiles beside it narrow to
-   make room; its row grows to match. A tile marked data-ratio="3/2" grows into its clip's 3:2 shape.
-   The poster's column widens to its clip's 4:3 frame instead. Everything eases back on mouse-out */
+/* Hover growth (three-column layouts): only the hovered tile grows, about 10% (a data-ratio="3/2" tile
+   grows into its clip's 3:2 shape). In the rows below, its neighbours narrow and stretch beside its title.
+   In the lead block, the hovered tile's stack-mate shrinks to make room (title included, 29px) while the
+   other stack just narrows, both tiles keeping an even split; the poster and the block's outline never move.
+   The poster's own hover widens its column to its clip's 4:3 frame. Everything eases back on mouse-out */
 @media (hover:hover) and (min-width:900px) and (max-width:1023px), (hover:hover) and (min-width:1280px){
   .lead-block{ transition: grid-template-columns .4s cubic-bezier(.4,0,.2,1); }
   .lead-block .hover-media, .tile-row > .tile .hover-media{ transition: height .4s cubic-bezier(.4,0,.2,1); }
-  .tile-row > .tile{ transition: flex-grow .4s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
+  .tile-row > .tile{ transition: flex-grow .4s cubic-bezier(.4,0,.2,1), flex-basis .4s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
 
   /* Rows of three: 1.16 of the free space makes the hovered tile 1.1x a column wide */
   .tile-row > .tile:is(:hover, .is-linked){ flex-grow:1.16; }
+  .tile-row:not(:has(> :nth-child(3))) > .tile:is(:hover, .is-linked){ flex-grow:0; flex-basis:calc(var(--c) * 1.1); }
   .tile-row:has(> .tile:is(:hover, .is-linked)){ --row-h: calc(var(--c) * 1.1 * 9 / 16); }
   .tile-row:has(> .tile[data-ratio="3/2"]:is(:hover, .is-linked)){ --row-h: calc(var(--c) * 1.1 * 2 / 3); }
   /* Only the hovered tile shows white space (its title); the tiles beside it stretch down to fill */
   .tile-row:has(> .tile:is(:hover, .is-linked)) > .tile:not(:hover):not(.is-linked) .hover-media{ height:auto; flex:1 1 auto; }
 
-  /* Lead block: the hovered tile's column widens to 1.1x and its row grows; the poster grows with the
-     rows (keeping its shape) and the other side column gives up the space */
-  .lead-block:has(> .tile:is(:nth-child(2), :nth-child(4)):is(:hover, .is-linked)){ grid-template-columns: var(--p) calc(var(--c) * 1.1) calc(var(--c) * 1.9 - var(--p)); }
-  .lead-block:has(> .tile:is(:nth-child(3), :nth-child(5)):is(:hover, .is-linked)){ grid-template-columns: var(--p) calc(var(--c) * 1.9 - var(--p)) calc(var(--c) * 1.1); }
-  .lead-block:has(> .tile:is(:nth-child(2), :nth-child(3)):is(:hover, .is-linked)){ --r1: calc(var(--c) * 1.1 * 9 / 16); }
-  .lead-block:has(> .tile:is(:nth-child(4), :nth-child(5)):is(:hover, .is-linked)){ --r2: calc(var(--c) * 1.1 * 9 / 16); }
-  .lead-block:has(> .tile[data-ratio="3/2"]:is(:nth-child(2), :nth-child(3)):is(:hover, .is-linked)){ --r1: calc(var(--c) * 1.1 * 2 / 3); }
-  .lead-block:has(> .tile[data-ratio="3/2"]:is(:nth-child(4), :nth-child(5)):is(:hover, .is-linked)){ --r2: calc(var(--c) * 1.1 * 2 / 3); }
-  /* Side tiles: the poster grows over the title's height; the hovered tile's row-mate stretches to fill */
-  .lead-block:has(> .tile:not(.tile--poster):is(:hover, .is-linked)){ --pcap: 29px; }
-  .lead-block:has(> .tile:nth-child(2):is(:hover, .is-linked)) > .tile:nth-child(3) .hover-media,
-  .lead-block:has(> .tile:nth-child(3):is(:hover, .is-linked)) > .tile:nth-child(2) .hover-media,
-  .lead-block:has(> .tile:nth-child(4):is(:hover, .is-linked)) > .tile:nth-child(5) .hover-media,
-  .lead-block:has(> .tile:nth-child(5):is(:hover, .is-linked)) > .tile:nth-child(4) .hover-media,
-  .lead-block:has(> .tile--poster:is(:hover, .is-linked)) > .tile:not(.tile--poster) .hover-media{ height:auto; flex:1 1 auto; }
-  /* Poster: its column widens to the clip's 4:3 frame (1.5 columns); the side columns share the rest */
+  /* Lead block: the hovered stack widens to 1.1x, the other narrows to 0.9x */
+  .lead-block:has(> .lead-col:nth-child(2) > .tile:is(:hover, .is-linked)){ grid-template-columns: var(--c) calc(var(--c) * 1.1) calc(var(--c) * .9); }
+  .lead-block:has(> .lead-col:nth-child(3) > .tile:is(:hover, .is-linked)){ grid-template-columns: var(--c) calc(var(--c) * .9) calc(var(--c) * 1.1); }
+  /* In the hovered stack, the hovered tile grows and its stack-mate gives up the room */
+  .lead-col:has(> .tile:first-child:is(:hover, .is-linked)){ --a: calc(var(--c) * 1.1 * 9 / 16); --b: calc(var(--h) * 2 - var(--a) - 29px); }
+  .lead-col:has(> .tile:last-child:is(:hover, .is-linked)){ --b: calc(var(--c) * 1.1 * 9 / 16); --a: calc(var(--h) * 2 - var(--b) - 29px); }
+  .lead-col:has(> .tile[data-ratio="3/2"]:first-child:is(:hover, .is-linked)){ --a: calc(var(--c) * 1.1 * 2 / 3); }
+  .lead-col:has(> .tile[data-ratio="3/2"]:last-child:is(:hover, .is-linked)){ --b: calc(var(--c) * 1.1 * 2 / 3); }
+  /* Poster: its column widens to the clip's 4:3 frame (1.5 columns); the side stacks share the rest and
+     grow evenly beside its title */
   .lead-block:has(> .tile--poster:is(:hover, .is-linked)){ grid-template-columns: calc(var(--c) * 1.5) calc(var(--c) * .75) calc(var(--c) * .75); }
+  .lead-block:has(> .tile--poster:is(:hover, .is-linked)) .lead-col{ --a: calc(var(--h) + 14.5px); --b: calc(var(--h) + 14.5px); }
 }
 @media (prefers-reduced-motion: reduce){
   .lead-block, .lead-block .hover-media, .tile-row > .tile, .tile-row > .tile .hover-media{ transition:none; }

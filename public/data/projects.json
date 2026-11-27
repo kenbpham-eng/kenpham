@@ -6,7 +6,7 @@
       "year": "2026",
       "category": "Commercial",
       "metadata": "Commercial · 0:30",
-      "description": "Production Company: Steak+Sizzle\n\nExecutive Producer: Jakob Pospiezynski\nDirector/Producer: Ken Pham\nEditor: Justin Dhama",
+      "description": "Production Company: Steak+Sizzle\n\nExecutive Producer: Jakob Pospieszynski\nDirector/Producer: Ken Pham\nEditor: Justin Dhama",
       "images": [
         {
           "thumb": "/media/porschemacan_static.webp",
@@ -21,8 +21,30 @@
       "vimeoEmbeds": [
         {
           "src": "https://player.vimeo.com/video/1185677022?h=0331f08360&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
-          "title": "Porsche Macan Family Campaign",
+          "title": "16x9",
           "aspectRatio": "16/9"
+        }
+      ],
+      "vimeoVerticalSections": [
+        {
+          "title": "4x5",
+          "embeds": [
+            {
+              "src": "https://player.vimeo.com/video/1250567912?h=c0afe4f38b&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+              "title": "Porsche Macan Family Campaign 4x5",
+              "aspectRatio": "4/5"
+            }
+          ]
+        },
+        {
+          "title": "9x16",
+          "embeds": [
+            {
+              "src": "https://player.vimeo.com/video/1250567913?h=5936c73346&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+              "title": "Porsche Macan Family Campaign 9x16",
+              "aspectRatio": "9/16"
+            }
+          ]
         }
       ],
       "gallery": {
@@ -58,7 +80,7 @@
       "year": "2026",
       "category": "Commercial",
       "metadata": "Commercial · 0:57",
-      "description": "Production Company: Steak+Sizzle\n\nExecutive Producer/Creative Director: Jakob Pospiezynski\nProducer/Director: Ken Pham\nSound & Edit: Justin Dhama",
+      "description": "Production Company: Steak+Sizzle\n\nExecutive Producer/Creative Director: Jakob Pospieszynski\nProducer/Director: Ken Pham\nSound & Edit: Justin Dhama",
       "images": [
         {
           "thumb": "/media/porscheartcar26_static.webp",
@@ -169,7 +191,7 @@
       "gallery": {
         "title": "Stills",
         "layout": "masonry",
-    "aspectRatio": "16 / 9",
+        "aspectRatio": "16 / 9",
         "images": [
           {
             "thumb": "/portfolio/bmwm4gt4/1.+DSC00126.jpg.webp",
@@ -287,6 +309,76 @@
       }
     },
     {
+      "id": "porschecanadiangt3",
+      "title": "Porsche Canadian GT3 RS",
+      "year": "2025",
+      "category": "Commercial",
+      "metadata": "Commercial",
+      "description": "Client: Porsche Cars Canada\n\nExecutive Producer: Bonar K. Bulger\nProducer/Director: Jakob Pospieszynski\nProducer: Ken Pham\nColour: Grant McNair\nEditor/Sound: Justin Dhama",
+      "images": [
+        {
+          "thumb": "/media/porschecanadiangt3_static.webp",
+          "full": "/media/porschecanadiangt3_static.webp",
+          "alt": "Porsche Canadian GT3 RS"
+        }
+      ],
+      "video": {
+        "src": "/media/porschecanadiangt3_hover.mp4",
+        "poster": "/media/porschecanadiangt3_static.webp"
+      },
+      "gallery": {
+        "title": "Stills",
+        "aspectRatio": "16 / 9",
+        "images": [
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_30_14.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_30_14-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 1"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_32_02.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_32_02-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 2"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_42_10.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_42_10-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 3"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_49_11.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_49_11-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 4"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_52_02.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_52_02-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 5"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_01_56_06.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_01_56_06-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 6"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_02_08_21.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_02_08_21-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 7"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_02_12_04.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_02_12_04-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 8"
+          },
+          {
+            "thumb": "/portfolio/porschecanadiangt3/Timeline 1_01_02_34_07.webp",
+            "full": "/portfolio/porschecanadiangt3/Timeline 1_01_02_34_07-lg.webp",
+            "alt": "Porsche Canadian GT3 RS Still 9"
+          }
+        ]
+      }
+    },
+    {
       "id": "porschexpuma",
       "title": "Porsche x PUMA 911 Turbo 50Y Sneaker",
       "year": "2024",
@@ -307,7 +399,7 @@
       "gallery": {
         "title": "Behind the Scenes",
         "layout": "masonry",
-    "aspectRatio": "16 / 9",
+        "aspectRatio": "16 / 9",
         "images": [
           {
             "thumb": "/portfolio/porschexpuma/_JR_5491.webp",
@@ -557,7 +649,14 @@
       "title": "Canadian Tire Motomaster Winter Edge II",
       "year": "2023",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:26",
+      "vimeoEmbeds": [
+        {
+          "src": "https://player.vimeo.com/video/1250566138?h=3f4d31b2ff&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "Canadian Tire Motomaster Winter Edge II",
+          "aspectRatio": "16/9"
+        }
+      ],
       "description": "Production Company: Steak+Sizzle Creative Works",
       "images": [
         {
@@ -871,7 +970,14 @@
       "title": "VinFast Boundless Together",
       "year": "2022",
       "category": "Commercial",
-      "metadata": "Commercial",
+      "metadata": "Commercial · 0:09",
+      "vimeoEmbeds": [
+        {
+          "src": "https://player.vimeo.com/video/845107570?h=9c6a77846c&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",
+          "title": "VinFast Boundless Together",
+          "aspectRatio": "16/9"
+        }
+      ],
       "description": "Production Company: StudioAM\n\nExecutive Producer: Anil Mohabir\nLead Photographer: Neil Anthony Watson\nVideo Director & Producer: Ken Pham\nDirector of Photography: Alessandro Lanzillotta",
       "images": [
         {
@@ -1284,7 +1390,7 @@
       "year": "2025",
       "category": "Commercial",
       "metadata": "Commercial · 0:32",
-      "description": "Client: Michelin Guide\nProduction Company: Steak+Sizzle\n\nProducer: Jakob Pospiezynski\nDirector: Ken Pham\nDirector of Photography: Owain Parri\nEditor: Justin Dhama\nSpecial Thank You: Gail Simmons, Bravo, NBC Universal, Bar Raval, Alo Restaurant, Aloette Restaurant, Four Seasons Hotel Toronto, City of Toronto",
+      "description": "Client: Michelin Guide\nProduction Company: Steak+Sizzle\n\nProducer: Jakob Pospieszynski\nDirector: Ken Pham\nDirector of Photography: Owain Parri\nEditor: Justin Dhama\nSpecial Thank You: Gail Simmons, Bravo, NBC Universal, Bar Raval, Alo Restaurant, Aloette Restaurant, Four Seasons Hotel Toronto, City of Toronto",
       "vimeoEmbeds": [
         {
           "src": "https://player.vimeo.com/video/1178589231?h=3891ee3423&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479",

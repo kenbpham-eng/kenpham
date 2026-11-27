@@ -964,7 +964,9 @@
 
       // Build project IDs list for navigation
       // Browse in the grid's order, and only projects that are live on the page
-      const gridIds = [...document.querySelectorAll('.portfolio-grid .tile[data-project-id]')].map(t => t.dataset.projectId);
+      // Reading order: the lead block's tiles carry data-seq (its side tiles are grouped in columns), then the rest
+      const leadIds = [...document.querySelectorAll('.portfolio-grid .tile[data-seq]')].sort((a, b) => a.dataset.seq - b.dataset.seq).map(t => t.dataset.projectId);
+      const gridIds = [...leadIds, ...[...document.querySelectorAll('.portfolio-grid .tile[data-project-id]:not([data-seq])')].map(t => t.dataset.projectId)];
       projectIds = gridIds.length ? gridIds : data.projects.map(p => p.id);
       currentProjectIndex = projectIds.indexOf(projectId);
 

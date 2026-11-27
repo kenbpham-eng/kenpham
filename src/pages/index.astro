@@ -12,6 +12,7 @@ const gridTiles = [
   {"id": "thehallpass", "title": "The Hall Pass", "category": "Short Film", "label": "View The Hall Pass short film project", "webp": "/media/hallpass_static.webp", "img": "/media/hallpass_static.jpg", "alt": "The Hall Pass", "video": "/media/hallpass_hover.mp4"},
   {"id": "bmwm4gt4", "title": "BMW M4 GT4", "category": "Commercial", "label": "View BMW M4 GT4 project", "webp": "/media/bmwm4gt4_static.webp", "img": "/media/bmwm4gt4_static.jpg", "alt": "BMW M4 GT4", "video": "/media/bmwm4gt4_hover.mp4"},
   {"id": "couchetard", "title": "Couche-Tard", "category": "Commercial", "label": "View Couche-Tard project", "webp": "/media/couchetard_static.webp", "img": "/media/couchetard_static.jpg", "alt": "Couche-Tard", "video": "/media/couchetard_hover.mp4"},
+  {"id": "porschecanadiangt3", "title": "Porsche Canadian GT3 RS", "category": "Commercial", "label": "View Porsche Canadian GT3 RS project", "webp": "/media/porschecanadiangt3_static.webp", "img": "/media/porschecanadiangt3_static.webp", "alt": "Porsche Canadian GT3 RS", "video": "/media/porschecanadiangt3_hover.mp4"},
   {"id": "porschexpuma", "title": "Porsche x PUMA", "category": "Commercial", "label": "View Porsche x PUMA project", "webp": "/media/porschexpuma_static.webp", "img": "/media/porschexpuma_static.webp", "alt": "Porsche x PUMA", "video": "/media/porschexpuma_hover.mp4"},
   {"id": "offonanisland", "title": "Off On An Island", "category": "Music Video", "label": "View Off On An Island project", "webp": "/media/offonanisland_static.webp", "img": "/media/offonanisland_static.jpg", "alt": "Off On An Island", "video": "/media/offonanisland_hover.mp4"},
   {"id": "cayenne2024", "title": "Porsche Cayenne Campaign", "category": "Commercial", "label": "View Porsche Cayenne Campaign project", "webp": "/media/cayenne2024_static.webp", "img": "/media/cayenne2024_static.jpg", "alt": "Porsche Cayenne 2024", "video": "/media/cayenne2024_hover.mp4"},
@@ -96,7 +97,7 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
         <!-- Lead block: the film poster (one column, two rows) beside four tiles. Hovering the poster
              widens its column to the clip's 4:3 frame and the tiles beside it narrow to make room -->
         <div class="lead-block">
-          <button class="tile tile--poster" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
+          <button data-seq="0" class="tile tile--poster" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
             <div class="hover-media">
               <picture>
                 <img class="static" src="/media/twih_poster-2.webp" alt="That Which Is Heard film poster, DOC NYC 2025 Official Selection" width="1007" height="1142" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
@@ -108,57 +109,59 @@ for (let i = 0; i < gridTiles.length; i += 3) tileRows.push(gridTiles.slice(i, i
             <div class="caption"><h3>That Which Is Heard <span>Documentary</span></h3></div>
           </button>
 
-          <button class="tile" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
-            <div class="hover-media">
-              <picture>
-                <source srcset="/media/porschemacan_static.webp" type="image/webp" />
-                <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-              </picture>
-              <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
-                <source src="/media/porschemacan_hover.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="caption"><h3>Porsche Macan Family Campaign <span>Commercial</span></h3></div>
-          </button>
-
-          <button class="tile" data-project-id="porscheartcar26" onclick="openProjectModal('porscheartcar26')" aria-label="View Porsche Art Car x MEDẼIO project">
-            <div class="hover-media">
-              <picture>
-                <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
-                <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-              </picture>
-              <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
-                <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
-          </button>
-
-          <button class="tile" data-ratio="3/2" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
-            <div class="hover-media">
-              <picture>
-                <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
-                <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-              </picture>
-              <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
-                <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="caption"><h3>Halfway Broken <span>Music Video</span></h3></div>
-          </button>
-
-          <button class="tile" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
-            <div class="hover-media">
-              <picture>
-                <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
-                <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-              </picture>
-              <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
-                <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="caption"><h3>Porsche Cayenne Taste Drive <span>Commercial</span></h3></div>
-          </button>
+          <!-- Side tiles as two stacks: on hover only the hovered tile grows; its stack-mate makes room -->
+          <div class="lead-col">
+            <button data-seq="1" class="tile" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
+              <div class="hover-media">
+                <picture>
+                  <source srcset="/media/porschemacan_static.webp" type="image/webp" />
+                  <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+                </picture>
+                <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
+                  <source src="/media/porschemacan_hover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="caption"><h3>Porsche Macan Family Campaign <span>Commercial</span></h3></div>
+            </button>
+            <button data-seq="3" class="tile" data-ratio="3/2" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
+              <div class="hover-media">
+                <picture>
+                  <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
+                  <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+                </picture>
+                <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
+                  <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="caption"><h3>Halfway Broken <span>Music Video</span></h3></div>
+            </button>
+          </div>
+          <div class="lead-col">
+            <button data-seq="2" class="tile" data-project-id="porscheartcar26" onclick="openProjectModal('porscheartcar26')" aria-label="View Porsche Art Car x MEDẼIO project">
+              <div class="hover-media">
+                <picture>
+                  <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
+                  <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+                </picture>
+                <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
+                  <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
+            </button>
+            <button data-seq="4" class="tile" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
+              <div class="hover-media">
+                <picture>
+                  <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
+                  <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+                </picture>
+                <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
+                  <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="caption"><h3>Porsche Cayenne Taste Drive <span>Commercial</span></h3></div>
+            </button>
+          </div>
         </div>
 
         <!-- Rows of three: on desktop each row is its own strip, so a hovered tile can grow and push its neighbours -->
