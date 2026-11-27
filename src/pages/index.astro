@@ -75,7 +75,7 @@ const title = "Ken Pham | Director";
           <div class="hover-media">
             <picture>
               <source srcset="/media/twih_static.webp" type="image/webp" />
-              <img class="static" src="/media/twih_static.jpg" alt="That Which Is Heard" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              <img class="static" src="/media/twih_static.jpg" alt="That Which Is Heard" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
             </picture>
             <video class="gif" muted playsinline preload="none" poster="/media/twih_static.webp">
               <source src="/media/twih_hover.mp4" type="video/mp4">
@@ -433,7 +433,7 @@ const title = "Ken Pham | Director";
       });
     </script>
 
-    <script type="module">
+    <script type="module" is:inline>
       import { initBackToTop } from '/scripts/shared.js';
       initBackToTop();
     </script>

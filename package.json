@@ -9,10 +9,13 @@
     "preview": "astro preview"
   },
   "devDependencies": {
-    "astro": "^4.0.0"
+    "astro": "^7.4.13"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.6.0",
-    "@astrojs/vercel": "^7.8.2"
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/vercel": "^11.0.22"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
