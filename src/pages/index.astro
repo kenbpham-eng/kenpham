@@ -71,70 +71,73 @@ const title = "Ken Pham | Director";
 
         <!-- ========== TILES ========== -->
 
-        <button class="tile tile--feature" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/twih_static.webp" type="image/webp" />
-              <img class="static" src="/media/twih_static.jpg" alt="That Which Is Heard" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/twih_static.webp">
-              <source src="/media/twih_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>That Which Is Heard <span>Documentary</span></h3></div>
-        </button>
+        <!-- Lead block: the film poster (one column, two rows) beside four tiles. Hovering the poster
+             widens its column to the clip's 4:3 frame and the tiles beside it narrow to make room -->
+        <div class="lead-block">
+          <button class="tile tile--poster" data-project-id="thatwhichisheard" onclick="openProjectModal('thatwhichisheard')" aria-label="View That Which Is Heard documentary project">
+            <div class="hover-media">
+              <picture>
+                <img class="static" src="/media/twih_poster-2.webp" alt="That Which Is Heard film poster, DOC NYC 2025 Official Selection" width="1007" height="1142" loading="eager" fetchpriority="high" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              </picture>
+              <video class="gif" muted playsinline preload="none" poster="/media/twih_poster-2.webp">
+                <source src="/media/twih_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="caption"><h3>That Which Is Heard <span>Documentary</span></h3></div>
+          </button>
 
-        <button class="tile" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/porschemacan_static.webp" type="image/webp" />
-              <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
-              <source src="/media/porschemacan_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche Macan Family Campaign <span>Commercial</span></h3></div>
-        </button>
+          <button class="tile" data-project-id="porschemacan" onclick="openProjectModal('porschemacan')" aria-label="View Porsche Macan Family Campaign project">
+            <div class="hover-media">
+              <picture>
+                <source srcset="/media/porschemacan_static.webp" type="image/webp" />
+                <img class="static" src="/media/porschemacan_static.webp" alt="Porsche Macan Family Campaign" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              </picture>
+              <video class="gif" muted playsinline preload="none" poster="/media/porschemacan_static.webp">
+                <source src="/media/porschemacan_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="caption"><h3>Porsche Macan Family Campaign <span>Commercial</span></h3></div>
+          </button>
 
-        <button class="tile" data-project-id="porscheartcar26" onclick="openProjectModal('porscheartcar26')" aria-label="View Porsche Art Car x MEDẼIO project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
-              <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
-              <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
-        </button>
+          <button class="tile" data-project-id="porscheartcar26" onclick="openProjectModal('porscheartcar26')" aria-label="View Porsche Art Car x MEDẼIO project">
+            <div class="hover-media">
+              <picture>
+                <source srcset="/media/porscheartcar26_static.webp" type="image/webp" />
+                <img class="static" src="/media/porscheartcar26_static.webp" alt="Porsche Art Car x MEDẼIO" width="1280" height="720" loading="eager" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              </picture>
+              <video class="gif" muted playsinline preload="none" poster="/media/porscheartcar26_static.webp">
+                <source src="/media/porscheartcar26_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="caption"><h3>Porsche Art Car x MEDẼIO <span>Commercial</span></h3></div>
+          </button>
 
-        <button class="tile" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
-              <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
-              <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Halfway Broken <span>Music Video</span></h3></div>
-        </button>
+          <button class="tile" data-project-id="halfwaybroken" onclick="openProjectModal('halfwaybroken')" aria-label="View Halfway Broken music video project">
+            <div class="hover-media">
+              <picture>
+                <source srcset="/media/halfwaybroken_static.webp" type="image/webp" />
+                <img class="static" src="/media/halfwaybroken_static.jpg" alt="Halfway Broken" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              </picture>
+              <video class="gif" muted playsinline preload="none" poster="/media/halfwaybroken_static.webp">
+                <source src="/media/halfwaybroken_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="caption"><h3>Halfway Broken <span>Music Video</span></h3></div>
+          </button>
 
-        <button class="tile" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
-          <div class="hover-media">
-            <picture>
-              <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
-              <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
-            </picture>
-            <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
-              <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="caption"><h3>Porsche Cayenne Taste Drive <span>Commercial</span></h3></div>
-        </button>
+          <button class="tile" data-project-id="cayennetastedrive" onclick="openProjectModal('cayennetastedrive')" aria-label="View Porsche Cayenne Taste Drive project">
+            <div class="hover-media">
+              <picture>
+                <source srcset="/media/cayennetastedrive_static.webp" type="image/webp" />
+                <img class="static" src="/media/cayennetastedrive_static.jpg" alt="Porsche Cayenne Taste Drive" width="1280" height="720" loading="lazy" decoding="async" onload="this.setAttribute('data-loaded','true')" onerror="this.setAttribute('data-error','true')">
+              </picture>
+              <video class="gif" muted playsinline preload="none" poster="/media/cayennetastedrive_static.webp">
+                <source src="/media/cayennetastedrive_hover.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="caption"><h3>Porsche Cayenne Taste Drive <span>Commercial</span></h3></div>
+          </button>
+        </div>
 
         <button class="tile" data-project-id="michelinguide-gailsimmons" onclick="openProjectModal('michelinguide-gailsimmons')" aria-label="View Michelin Guide x Gail Simmons project">
           <div class="hover-media">

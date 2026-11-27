@@ -25,6 +25,41 @@
   .tile--feature .hover-media{ aspect-ratio:16/9; flex:none; }
 }
 
+/* Lead block: the film poster (one column wide, two rows tall) with four tiles beside it.
+   Its own grid, so the poster's column can widen on hover without moving anything below.
+   Tile image heights are fixed from the block width, so they hold steady while the columns change */
+.lead-block{ grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); gap:4px; }
+.tile--poster .hover-media{ aspect-ratio:1007/1142; } /* phones: the poster at its own proportions */
+@media (min-width:768px){
+  .lead-block{ container-type:inline-size; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lead-block .tile:not(.tile--poster) .hover-media{ aspect-ratio:auto; height:calc((100cqw - 4px) / 2 * 9 / 16); }
+  .tile--poster{ grid-row: span 2; }
+  .tile--poster .hover-media{ aspect-ratio:auto; flex:1 1 auto; min-height:0; }
+  .tile--poster .hover-media picture{ position:absolute; inset:0; } /* the image fills the block without setting its height */
+}
+@media (min-width:900px){
+  .lead-block{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
+  .lead-block .tile:not(.tile--poster) .hover-media{ height:calc((100cqw - 8px) / 3 * 9 / 16); }
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .lead-block{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lead-block .tile:not(.tile--poster) .hover-media{ height:calc((100cqw - 4px) / 2 * 9 / 16); }
+}
+
+/* Poster hover (three-column layouts): its column widens to the clip's 4:3 frame (about twice a normal
+   column) and the two columns beside it narrow to make room; the tiles there crop to fit for the moment.
+   The poster carries its own title, so no caption: the clip keeps the full poster height */
+@media (hover:hover){
+  .portfolio-grid .tile--poster:hover .caption,
+  .portfolio-grid .tile--poster.is-linked .caption{ opacity:0; max-height:0; margin:0; }
+}
+@media (hover:hover) and (min-width:900px) and (max-width:1023px), (hover:hover) and (min-width:1280px){
+  .lead-block{ transition: grid-template-columns .45s cubic-bezier(.4,0,.2,1); }
+  .lead-block:has(.tile--poster:hover),
+  .lead-block:has(.tile--poster.is-linked){ grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce){ .lead-block{ transition:none; } }
+
 /* Tiles are buttons, which centre their content vertically; a top-down flex column keeps the image pinned to the top when a neighbour's caption makes the row taller */
 .tile{ display:flex; flex-direction:column; text-decoration:none; color:inherit; transition:transform .2s ease; opacity:1; position: relative; background:none; border:none; padding:0; font-family:inherit; }
 .tile .hover-media { position: relative; }
